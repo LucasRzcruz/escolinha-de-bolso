@@ -1,0 +1,36 @@
+{
+  "atualizadoEm": "28/11/2026 14:07:07",
+  "ultimoEvento": "Execução encerrada (Stop)",
+  "agentes": {
+    "coordenador": {
+      "status": "concluido",
+      "detalhe": "Entrega finalizada — aguardando revisão"
+    },
+    "planejador": {
+      "status": "esperando",
+      "detalhe": "Aguardando nova tarefa"
+    },
+    "mensageiro": {
+      "status": "esperando",
+      "detalhe": "Sessão iniciada"
+    },
+    "psicologa": {
+      "status": "esperando",
+      "detalhe": "Aguardando nova tarefa"
+    }
+  },
+  "historico": [
+    "[14:07:07] Execução encerrada (Stop)",
+    "[14:07:04] Coordenador analisando pedido (PreInvocation)",
+    "[14:07:04] Coordenador usando read_file",
+    "[14:07:04] Ação concluída: update_focus",
+    "[14:06:54] Coordenador analisando pedido (PreInvocation)",
+    "[14:06:27] Execução encerrada (Stop)",
+    "[14:06:24] Coordenador analisando pedido (PreInvocation)",
+    "[14:06:24] Coordenador usando run_command",
+    "[14:06:15] Ação concluída: update_steps",
+    "[14:06:06] Coordenador analisando pedido (PreInvocation)",
+    "[14:06:06] Planejador trabalhando em escola-3d.html",
+    "[14:05:55] Coordenador analisando pedido (PreInvocation)"
+  ]
+}

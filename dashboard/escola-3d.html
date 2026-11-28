@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escola Virtual 3D — Sala de Aula de Bolso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-creme: #FAF4E8;
+      --card-creme: #FFFDF8;
+      --madeira-borda: #D7B894;
+      --madeira-escura: #6E4E37;
+      --madeira-suave: #EEDBBF;
+      --verde-folha: #6BA368;
+      --verde-claro: #E4F2E2;
+      --terracota: #D97A54;
+      --terracota-claro: #FBE6DC;
+      --azul-ceu: #6EA8C8;
+      --azul-claro: #E3F1F8;
+      --lavanda: #9B84C4;
+      --texto-principal: #3E332A;
+      --texto-suave: #756558;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-creme);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(110, 168, 200, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(107, 163, 104, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(217, 122, 84, 0.10) 0%, transparent 36%);
+      color: var(--texto-principal);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ac-card {
+      background-color: var(--card-creme);
+      border: 2.5px solid var(--madeira-borda);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 rgba(183, 152, 118, 0.28);
+    }
+
+    .ac-btn {
+      border-radius: 14px;
+      border: 2px solid var(--madeira-borda);
+      border-bottom: 4px solid rgba(62, 51, 42, 0.20);
+      background: #FFFDF8;
+      color: var(--texto-principal);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ac-btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .ac-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .ac-btn-verde {
+      background-color: var(--verde-folha);
+      border-color: #568953;
+      color: #ffffff;
+    }
+
+    .ac-btn-azul {
+      background-color: var(--azul-ceu);
+      border-color: #548CAE;
+      color: #ffffff;
+    }
+
+    .ac-btn-terracota {
+      background-color: var(--terracota);
+      border-color: #B8603D;
+      color: #ffffff;
+    }
+
+    .ac-btn-suave {
+      background-color: #FAF2E3;
+      border-color: #DEC19B;
+      color: #4A3525;
+    }
+
+    .header {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+
+    .badge-verde { background: #E4F2E2; color: #2F632D; border-color: #B9DEB6; }
+    .badge-azul { background: #E3F1F8; color: #2B5B75; border-color: #BBDCEE; }
+    .badge-aviso { background: #FFF2D6; color: #7D5214; border-color: #ECD092; }
+
+    .header-title {
+      font-size: 1.75rem;
+      color: #4A3525;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: #6D5B4C;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-banner {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      background: #F4FBF3;
+      border-color: #A8D5A6;
+    }
+
+    .live-banner.simulado {
+      background: #FFF8EA;
+      border-color: #E6C88F;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #DEC4A3;
+      background: linear-gradient(180deg, #E8F4FA 0%, #FAF4E8 100%);
+    }
+
+    @media (max-width: 640px) {
+      .canvas-wrapper {
+        height: 410px;
+      }
+    }
+
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #canvas3d:active {
+      cursor: grabbing;
+    }
+
+    .labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .agent-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(255, 253, 248, 0.95);
+      border: 2px solid #D7B894;
+      border-radius: 14px;
+      padding: 6px 10px;
+      min-width: 155px;
+      max-width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(74, 53, 37, 0.14);
+      transition: border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .agent-label.selecionado {
+      border-color: #4A3525;
+      box-shadow: 0 6px 16px rgba(74, 53, 37, 0.24);
+    }
+
+    .agent-label-nome {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #3E2E21;
+      line-height: 1.15;
+    }
+
+    .agent-label-funcao {
+      font-size: 0.70rem;
+      color: #6B5849;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .agent-label-status {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .zone-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(250, 242, 227, 0.92);
+      border: 1.5px solid #CDAE86;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4A3525;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(74, 53, 37, 0.10);
+    }
+
+    .camera-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 253, 248, 0.9);
+      border: 1.5px solid #D7B894;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      color: #5C493A;
+      pointer-events: none;
+    }
+
+    .offline-error {
+      position: absolute;
+      inset: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #FFFDF8;
+      border: 2px dashed #D97A54;
+      border-radius: 16px;
+      padding: 24px;
+      color: #4A3525;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-box {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: #4A3525;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agent-card {
+      background: #FAF5EB;
+      border: 2px solid #E3CCA9;
+      border-radius: 18px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .agent-card.ativo {
+      border-color: var(--verde-folha);
+      background: #FCFFF9;
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agent-card-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #3E2E21;
+    }
+
+    .agent-card-role {
+      font-size: 0.76rem;
+      color: #6B5849;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .agent-card-detail {
+      font-size: 0.74rem;
+      color: #4A3525;
+      background: #FFFDF8;
+      border: 1px solid #E8D5BA;
+      border-radius: 10px;
+      padding: 5px 8px;
+      line-height: 1.3;
+    }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .st-trabalhando { background: #E4F2E2; color: #2D612B; border-color: #B2DBA2; }
+    .st-esperando { background: #E3F1F8; color: #265670; border-color: #B4D8EC; }
+    .st-concluido { background: #FBE6DC; color: #893C1E; border-color: #E7B59F; }
+
+    .status-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border-radius: 10px;
+      border: 1.5px solid #D7B894;
+      background: #FFFDF8;
+      color: #4A3525;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .mini-btn:hover {
+      background: #F4E9D8;
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .mini-btn.selected-trabalhando {
+      background: #6BA368;
+      border-color: #538750;
+      color: #fff;
+    }
+
+    .mini-btn.selected-esperando {
+      background: #6EA8C8;
+      border-color: #548CAE;
+      color: #fff;
+    }
+
+    .mini-btn.selected-concluido {
+      background: #D97A54;
+      border-color: #B8603D;
+      color: #fff;
+    }
+
+    .log-list {
+      max-height: 155px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.77rem;
+      color: #5A4738;
+    }
+
+    .log-item {
+      background: #FAF2E3;
+      border: 1px solid #E5CFAF;
+      border-radius: 10px;
+      padding: 6px 10px;
+      line-height: 1.3;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 640px) {
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .legend-item {
+      border-radius: 14px;
+      padding: 8px 10px;
+      border: 1.5px solid #E3CCA9;
+      background: #FAF5EB;
+    }
+
+    /* Modal / Chat com a Psicóloga Escolar */
+    .ac-btn-lavanda {
+      background-color: var(--lavanda);
+      border-color: #7D67A5;
+      color: #ffffff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 51, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.aberto {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      background: var(--card-creme);
+      border: 2.5px solid var(--madeira-borda);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(62, 51, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: #F4EFFB;
+      border-bottom: 2px solid #DDD0EE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .chat-privacy {
+      background: #FFF7E6;
+      border: 1.5px solid #E6C88F;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      color: #5C4422;
+      line-height: 1.35;
+    }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chat-chip {
+      border: 1.5px solid #D3C2EC;
+      background: #F7F3FC;
+      color: #4D3870;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-chip:hover {
+      background: #ECE2FA;
+    }
+
+    .chat-messages {
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: #FAF5EB;
+      border: 1.5px solid #E5CFAF;
+      border-radius: 16px;
+    }
+
+    .chat-msg {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      white-space: pre-line;
+      max-width: 92%;
+    }
+
+    .chat-msg.psicologa {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1.5px solid #D3C2EC;
+      color: #3E332A;
+    }
+
+    .chat-msg.professor {
+      align-self: flex-end;
+      background: #E4F2E2;
+      border: 1.5px solid #B5DBA4;
+      color: #274D25;
+    }
+
+    .chat-msg-meta {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #756558;
+      margin-bottom: 4px;
+    }
+
+    .chat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--madeira-borda);
+      background: #FFFDF8;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--texto-principal);
+      resize: vertical;
+    }
+
+    .chat-textarea:focus {
+      outline: none;
+      border-color: var(--lavanda);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO ACOLHEDOR -->
+    <header class="ac-card header">
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <!-- Logo da Escolinha de Bolso -->
+        <img
+          src="logo.jpg"
+          alt="Logo Escolinha de Bolso"
+          style="width: 72px; height: 72px; object-fit: contain; border-radius: 50%; flex-shrink: 0; drop-shadow: 0 2px 6px rgba(92,58,33,0.18);"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="badges">
+            <span class="badge badge-verde">🍃 Escola Virtual 3D • História</span>
+            <span class="badge badge-azul">📅 28/11/2026</span>
+            <span class="badge badge-aviso" id="badgeModo">🔌 Verificando modo de conexão...</span>
+          </div>
+          <h1 class="header-title" style="margin-top: 4px;">
+            <span>Escritório 3D — Sala de Aula de Bolso</span>
+          </h1>
+          <p class="header-sub">
+            Cada personagem mostra o que está fazendo: na <strong>mesa</strong> (trabalhando), no <strong>sofá</strong> (esperando) ou na <strong>área de concluídos</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="ac-btn ac-btn-lavanda" onclick="abrirChatPsicologa()">
+          <span>🧠</span>
+          <span>Conversar com Psicóloga</span>
+        </button>
+        <button type="button" id="btnAlternarModo" class="ac-btn ac-btn-azul" onclick="alternarModoConexao()">
+          <span>🔄</span>
+          <span id="btnAlternarModoTexto">Usar Modo Simulado</span>
+        </button>
+        <a href="sala_de_aula_de_bolso_hist_ria.html" class="ac-btn ac-btn-suave" style="text-decoration: none;">
+          <span>📚</span>
+          <span>Abrir Painel de Aulas</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- BARRA DE STATUS DOS HOOKS AO VIVO -->
+    <div id="liveBanner" class="ac-card live-banner">
+      <div id="liveBannerTexto">
+        <strong>🔌 Conectando aos hooks...</strong>
+      </div>
+      <div id="liveBannerHora" style="font-size: 0.78rem; color: #5A4738; font-weight: 600;">
+        Atualização: --
+      </div>
+    </div>
+
+    <!-- GRADE PRINCIPAL: SALA 3D + CONTROLES -->
+    <div class="main-grid">
+
+      <!-- SALA 3D -->
+      <section class="ac-card stage-card">
+        <div class="stage-toolbar">
+          <div class="toolbar-group" id="controlesSimulados">
+            <button type="button" id="btnDemo" class="ac-btn ac-btn-verde" onclick="alternarDemo()">
+              <span>▶️</span>
+              <span id="btnDemoTexto">Simular dia de trabalho</span>
+            </button>
+            <button type="button" class="ac-btn ac-btn-suave" onclick="moverTodos('trabalhando')">
+              <span>🪑</span>
+              <span>Todos na mesa</span>
+            </button>
+            <button type="button" class="ac-btn ac-btn-suave" onclick="moverTodos('esperando')">
+              <span>🛋️</span>
+              <span>Todos no sofá</span>
+            </button>
+            <button type="button" class="ac-btn ac-btn-suave" onclick="moverTodos('concluido')">
+              <span>✅</span>
+              <span>Todos em concluídos</span>
+            </button>
+          </div>
+
+          <button type="button" class="ac-btn ac-btn-azul" onclick="resetarCamera()">
+            <span>🎥</span>
+            <span>Resetar câmera</span>
+          </button>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasContainer">
+          <canvas id="canvas3d"></canvas>
+          <div class="labels-layer" id="labelsLayer"></div>
+          <div class="camera-hint">
+            🖱️ Arraste para girar • Roda do mouse para aproximar/afastar
+          </div>
+          <div class="offline-error" id="offlineError">
+            <div>
+              <h3 style="margin-bottom: 8px;">Não foi possível carregar o motor 3D (Three.js)</h3>
+              <p style="margin: 0; font-size: 0.9rem;">
+                Verifique se você está conectado à internet para carregar o Three.js gratuito.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-grid">
+          <div class="legend-item" style="background: #EEF7EC; border-color: #B9DEB6;">
+            <strong>🪑 Mesa de trabalho</strong><br />
+            <span style="color: #355834;">Agente trabalhando em uma tarefa agora.</span>
+          </div>
+          <div class="legend-item" style="background: #EDF6FB; border-color: #BBDCEE;">
+            <strong>🛋️ Sofá (Espera)</strong><br />
+            <span style="color: #275873;">Agente aguardando sua vez ou revisão.</span>
+          </div>
+          <div class="legend-item" style="background: #FDF0EA; border-color: #ECC5B4;">
+            <strong>✅ Área de concluídos</strong><br />
+            <span style="color: #853B1E;">Agente que já terminou a entrega.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAINEL LATERAL: EQUIPE (4 AGENTES) + LOG -->
+      <aside class="side-panel">
+        <section class="ac-card panel-box">
+          <div class="section-title">
+            <h2>👥 Equipe na sala (4 agentes)</h2>
+          </div>
+          <p id="subtituloPainel" style="margin: 0; font-size: 0.79rem; color: #6B5849; line-height: 1.4;">
+            A Psicóloga é dedicada exclusivamente à <strong>saúde mental e bem-estar do professor</strong> (não adapta ações de sala).
+          </p>
+          <div id="listaAgentesPainel" style="display: flex; flex-direction: column; gap: 9px;"></div>
+        </section>
+
+        <section class="ac-card panel-box">
+          <div class="section-title">
+            <h2>🗒️ Eventos recentes</h2>
+            <button type="button" class="mini-btn" style="padding: 4px 8px;" onclick="limparLog()">Limpar</button>
+          </div>
+          <div id="logMovimentos" class="log-list">
+            <div class="log-item">Iniciando sala 3D...</div>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- MODAL: CONVERSA COM A PSICÓLOGA ESCOLAR -->
+  <div id="modalPsicologa" class="modal-backdrop" onclick="if (event.target === this) fecharChatPsicologa()">
+    <div class="modal-card" role="dialog" aria-labelledby="tituloModalPsicologa">
+      <div class="modal-header">
+        <div>
+          <h2 id="tituloModalPsicologa" style="font-size: 1.2rem; color: #3F2C5C;">
+            🧠 Conversar com a Psicóloga (Saúde Mental do Professor)
+          </h2>
+          <div style="font-size: 0.78rem; color: #5F4D7A; margin-top: 2px;">
+            Escuta acolhedora, pausa, alívio de estresse e cuidado com você
+          </div>
+        </div>
+        <button type="button" class="ac-btn ac-btn-suave" onclick="fecharChatPsicologa()">✕ Fechar</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="chatMensagensPsicologa" class="chat-messages"></div>
+
+        <form class="chat-form" onsubmit="enviarPerguntaPsicologa(event)">
+          <textarea
+            id="campoPerguntaPsicologa"
+            rows="3"
+            class="chat-textarea"
+            required
+            placeholder="Conte como você está se sentindo hoje..."
+          ></textarea>
+          <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+            <button type="submit" class="ac-btn ac-btn-lavanda">
+              <span>✉️</span>
+              <span>Enviar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    // =========================================================
+    // EQUIPE ATUAL: 3 INICIAIS + PSICÓLOGA ESCOLAR (APOIO DOCENTE)
+    // =========================================================
+    const STATUS_INFO = {
+      trabalhando: {
+        rotulo: 'Mesa • Trabalhando',
+        curto: 'Trabalhando',
+        classePill: 'st-trabalhando',
+        corHex: 0x6BA368,
+        corCss: '#E4F2E2',
+        corTexto: '#2D612B'
+      },
+      esperando: {
+        rotulo: 'Sofá • Esperando',
+        curto: 'Esperando',
+        classePill: 'st-esperando',
+        corHex: 0x6EA8C8,
+        corTexto: '#265670',
+        corCss: '#E3F1F8'
+      },
+      concluido: {
+        rotulo: 'Concluídos • Terminou',
+        curto: 'Concluído',
+        classePill: 'st-concluido',
+        corHex: 0xD97A54,
+        corTexto: '#893C1E',
+        corCss: '#FBE6DC'
+      }
+    };
+
+    const AGENTES = [
+      {
+        id: 'coordenador',
+        nome: 'Coordenador',
+        emoji: '🧭',
+        funcao: 'Lê calendário e distribui tarefas',
+        cor: 0x6EA8C8,
+        acessorio: 'bone',
+        status: 'esperando',
+        detalhe: 'Aguardando próximo pedido',
+        slotIndex: 0
+      },
+      {
+        id: 'planejador',
+        nome: 'Planejador',
+        emoji: '📐',
+        funcao: 'Monta planos de aula',
+        cor: 0x6BA368,
+        acessorio: 'oculos',
+        status: 'esperando',
+        detalhe: 'Aguardando demanda de aula',
+        slotIndex: 1
+      },
+      {
+        id: 'mensageiro',
+        nome: 'Mensageiro',
+        emoji: '✉️',
+        funcao: 'Prepara relatório diário',
+        cor: 0xD97A54,
+        acessorio: 'bolsa',
+        status: 'esperando',
+        detalhe: 'Aguardando envio ou lembrete',
+        slotIndex: 2
+      },
+      {
+        id: 'psicologa',
+        nome: 'Psicóloga',
+        emoji: '🧠',
+        funcao: 'Saúde mental, escuta e bem-estar do professor',
+        cor: 0x9B84C4,
+        acessorio: 'coque',
+        status: 'esperando',
+        detalhe: 'Disponível para cuidar da sua saúde mental e bem-estar',
+        slotIndex: 3
+      }
+    ];
+
+    // 4 vagas bem distribuídas em cada área para ninguém se sobrepor
+    const VAGAS_POR_AREA = {
+      trabalhando: [
+        { x: -4.75, z: 1.55, rotY: Math.PI },
+        { x: -3.35, z: 1.55, rotY: Math.PI },
+        { x: -1.95, z: 1.55, rotY: Math.PI },
+        { x: -0.55, z: 1.55, rotY: Math.PI }
+      ],
+      esperando: [
+        { x: -1.15, z: -2.35, rotY: 0 },
+        { x:  0.00, z: -2.35, rotY: 0 },
+        { x:  1.15, z: -2.35, rotY: 0 },
+        { x:  2.35, z: -1.75, rotY: -Math.PI / 5 } // Poltrona acolhedora ao lado do sofá
+      ],
+      concluido: [
+        { x: 2.95, z: 0.45, rotY: -Math.PI / 4 },
+        { x: 4.35, z: 0.70, rotY: -Math.PI / 3 },
+        { x: 3.15, z: 1.95, rotY: -Math.PI / 2.2 },
+        { x: 4.55, z: 2.05, rotY: -Math.PI / 1.8 }
+      ]
+    };
+
+    const ZONAS_3D = [
+      { nome: '🪑 Mesa de Trabalho', x: -2.65, y: 2.25, z: 0.1 },
+      { nome: '🛋️ Sofá (Espera)',   x:  0.4,  y: 2.35, z: -2.8 },
+      { nome: '✅ Concluídos',       x:  3.8,  y: 2.35, z: 0.9 }
+    ];
+
+    let agenteSelecionadoId = 'coordenador';
+    let modoAoVivo = window.location.protocol.startsWith('http');
+    let pollingTimer = null;
+    let ultimaAssinaturaJson = '';
+    let demoAtivo = false;
+    let demoTimer = null;
+    let demoPasso = 0;
+
+    // =========================================================
+    // MODO AO VIVO (LENDO HOOKS VIA SERVIDOR LOCAL) VS SIMULADO
+    // =========================================================
+    function atualizarInterfaceModo() {
+      const badge = document.getElementById('badgeModo');
+      const btn = document.getElementById('btnAlternarModoTexto');
+      const banner = document.getElementById('liveBanner');
+      const bannerTxt = document.getElementById('liveBannerTexto');
+      const ctrlSim = document.getElementById('controlesSimulados');
+
+      if (modoAoVivo) {
+        badge.textContent = '🟢 Hooks Ao Vivo (Etapa 3)';
+        badge.className = 'badge badge-verde';
+        btn.textContent = 'Trocar para Modo Simulado';
+        banner.classList.remove('simulado');
+        if (!window.location.protocol.startsWith('http')) {
+          bannerTxt.innerHTML = '<strong>⚠️ Aviso:</strong> Você abriu o arquivo direto da pasta. Para os hooks ao vivo funcionarem, dê dois cliques em <code>Abrir_Sala_3D.bat</code>.';
+        } else {
+          bannerTxt.innerHTML = '<strong>🟢 Conectado ao servidor local:</strong> Os personagens se movem sozinhos conforme os hooks do Antigravity disparam.';
+        }
+        if (ctrlSim) ctrlSim.style.opacity = '0.55';
+      } else {
+        badge.textContent = '🧪 Modo Simulado';
+        badge.className = 'badge badge-aviso';
+        btn.textContent = 'Voltar para Hooks Ao Vivo';
+        banner.classList.add('simulado');
+        bannerTxt.innerHTML = '<strong>🧪 Modo de teste manual ativo:</strong> Use os botões abaixo para testar os 4 personagens pela sala.';
+        if (ctrlSim) ctrlSim.style.opacity = '1';
+      }
+
+      renderizarPainelAgentes();
+    }
+
+    function alternarModoConexao() {
+      modoAoVivo = !modoAoVivo;
+      if (modoAoVivo) {
+        pararDemo();
+        iniciarPollingHooks();
+      } else {
+        pararPollingHooks();
+      }
+      atualizarInterfaceModo();
+    }
+
+    function iniciarPollingHooks() {
+      pararPollingHooks();
+      if (!window.location.protocol.startsWith('http')) {
+        return;
+      }
+      buscarStatusHooks();
+      pollingTimer = setInterval(buscarStatusHooks, 1000);
+    }
+
+    function pararPollingHooks() {
+      clearInterval(pollingTimer);
+      pollingTimer = null;
+    }
+
+    async function buscarStatusHooks() {
+      if (!modoAoVivo) return;
+      try {
+        const resp = await fetch('./status-agentes.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const dados = await resp.json();
+
+        const assinatura = JSON.stringify(dados);
+        document.getElementById('liveBannerHora').textContent =
+          `Última atualização: ${dados.atualizadoEm || '--'} • ${dados.ultimoEvento || ''}`;
+
+        if (assinatura === ultimaAssinaturaJson) return;
+        ultimaAssinaturaJson = assinatura;
+
+        if (dados.agentes) {
+          AGENTES.forEach(ag => {
+            const novo = dados.agentes[ag.id];
+            if (!novo) return;
+            if (novo.detalhe) ag.detalhe = novo.detalhe;
+            if (novo.status && STATUS_INFO[novo.status] && ag.status !== novo.status) {
+              ag.status = novo.status;
+              const destino = VAGAS_POR_AREA[ag.status][ag.slotIndex];
+              if (ag.meshRef) {
+                ag.destino = { x: destino.x, z: destino.z, rotY: destino.rotY };
+              }
+              atualizarEtiquetaAgente(ag);
+              atualizarAnelStatus(ag);
+            } else {
+              atualizarEtiquetaAgente(ag);
+            }
+          });
+        }
+
+        if (Array.isArray(dados.historico) && dados.historico.length > 0) {
+          const logEl = document.getElementById('logMovimentos');
+          if (logEl) {
+            logEl.innerHTML = dados.historico
+              .map(item => `<div class="log-item">${escaparHtml(item)}</div>`)
+              .join('');
+          }
+        }
+
+        renderizarPainelAgentes();
+      } catch (err) {
+        document.getElementById('liveBannerTexto').innerHTML =
+          '<strong>⚠️ Não foi possível ler status-agentes.json:</strong> Confira se <code>Abrir_Sala_3D.bat</code> está aberto.';
+      }
+    }
+
+    function escaparHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // =========================================================
+    // PAINEL LATERAL E LOG MANUAL
+    // =========================================================
+    function registrarLog(mensagem) {
+      const logEl = document.getElementById('logMovimentos');
+      if (!logEl) return;
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, '0');
+      const mm = String(agora.getMinutes()).padStart(2, '0');
+      const ss = String(agora.getSeconds()).padStart(2, '0');
+
+      const item = document.createElement('div');
+      item.className = 'log-item';
+      item.textContent = `[${hh}:${mm}:${ss}] ${mensagem}`;
+      logEl.prepend(item);
+
+      while (logEl.children.length > 16) {
+        logEl.removeChild(logEl.lastChild);
+      }
+    }
+
+    function limparLog() {
+      const logEl = document.getElementById('logMovimentos');
+      if (logEl) {
+        logEl.innerHTML = '<div class="log-item">Histórico limpo na tela.</div>';
+      }
+    }
+
+    function renderizarPainelAgentes() {
+      const container = document.getElementById('listaAgentesPainel');
+      if (!container) return;
+      const desabilitarManual = modoAoVivo;
+
+      container.innerHTML = AGENTES.map(ag => {
+        const st = STATUS_INFO[ag.status];
+        const ativo = ag.id === agenteSelecionadoId;
+        return `
+          <div class="agent-card ${ativo ? 'ativo' : ''}" onclick="selecionarAgente('${ag.id}')">
+            <div class="agent-card-top">
+              <div>
+                <div class="agent-card-name">${ag.emoji} ${ag.nome}</div>
+                <div class="agent-card-role">${ag.funcao}</div>
+              </div>
+              <span class="status-pill ${st.classePill}">${st.curto}</span>
+            </div>
+
+            <div class="agent-card-detail">
+              📌 ${escaparHtml(ag.detalhe || 'Pronto na sala')}
+            </div>
+
+            ${ag.id === 'psicologa' ? `
+              <button
+                type="button"
+                class="ac-btn ac-btn-lavanda"
+                style="width: 100%; padding: 7px 10px; font-size: 0.78rem;"
+                onclick="event.stopPropagation(); abrirChatPsicologa()"
+              >
+                <span>💬</span>
+                <span>Conversar / Tirar Dúvida</span>
+              </button>
+            ` : ''}
+
+            <div class="status-buttons">
+              <button
+                type="button"
+                ${desabilitarManual ? 'disabled title="Troque para Modo Simulado para mover manualmente"' : ''}
+                class="mini-btn ${ag.status === 'trabalhando' ? 'selected-trabalhando' : ''}"
+                onclick="event.stopPropagation(); mudarStatus('${ag.id}', 'trabalhando')"
+              >
+                🪑 Mesa
+              </button>
+              <button
+                type="button"
+                ${desabilitarManual ? 'disabled title="Troque para Modo Simulado para mover manualmente"' : ''}
+                class="mini-btn ${ag.status === 'esperando' ? 'selected-esperando' : ''}"
+                onclick="event.stopPropagation(); mudarStatus('${ag.id}', 'esperando')"
+              >
+                🛋️ Sofá
+              </button>
+              <button
+                type="button"
+                ${desabilitarManual ? 'disabled title="Troque para Modo Simulado para mover manualmente"' : ''}
+                class="mini-btn ${ag.status === 'concluido' ? 'selected-concluido' : ''}"
+                onclick="event.stopPropagation(); mudarStatus('${ag.id}', 'concluido')"
+              >
+                ✅ Concluído
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selecionarAgente(id) {
+      agenteSelecionadoId = id;
+      renderizarPainelAgentes();
+      atualizarEstiloEtiquetas();
+    }
+
+    function mudarStatus(idAgente, novoStatus, silencioso = false) {
+      if (modoAoVivo) return;
+      const ag = AGENTES.find(a => a.id === idAgente);
+      if (!ag || !STATUS_INFO[novoStatus]) return;
+      if (ag.status === novoStatus) return;
+
+      ag.status = novoStatus;
+      ag.detalhe = `Movido no modo simulado para ${STATUS_INFO[novoStatus].rotulo}`;
+      agenteSelecionadoId = idAgente;
+
+      const destino = VAGAS_POR_AREA[novoStatus][ag.slotIndex];
+      if (ag.meshRef) {
+        ag.destino = { x: destino.x, z: destino.z, rotY: destino.rotY };
+      }
+
+      if (!silencioso) {
+        registrarLog(`${ag.emoji} ${ag.nome} foi para ${STATUS_INFO[novoStatus].rotulo}.`);
+      }
+
+      renderizarPainelAgentes();
+      atualizarEtiquetaAgente(ag);
+      atualizarAnelStatus(ag);
+    }
+
+    function moverTodos(novoStatus) {
+      if (modoAoVivo) {
+        modoAoVivo = false;
+        pararPollingHooks();
+        atualizarInterfaceModo();
+      }
+      pararDemo();
+      AGENTES.forEach(ag => mudarStatus(ag.id, novoStatus, true));
+      registrarLog(`Todos os agentes foram movidos para: ${STATUS_INFO[novoStatus].rotulo}.`);
+    }
+
+    // =========================================================
+    // DEMONSTRAÇÃO NO MODO SIMULADO
+    // =========================================================
+    const ROTEIRO_DEMO = [
+      { id: 'coordenador', status: 'trabalhando', msg: 'Coordenador começou a organizar o pedido do professor.' },
+      { id: 'planejador',  status: 'trabalhando', msg: 'Planejador foi para a mesa montar o plano de aula.' },
+      { id: 'psicologa',   status: 'trabalhando', msg: 'Psicóloga Escolar foi para a mesa responder dúvida de manejo de sala.' },
+      { id: 'coordenador', status: 'esperando',   msg: 'Coordenador foi ao sofá aguardar a equipe.' },
+      { id: 'psicologa',   status: 'concluido',   msg: 'Psicóloga concluiu a orientação de acolhimento.' },
+      { id: 'planejador',  status: 'concluido',   msg: 'Planejador concluiu o plano de aula.' },
+      { id: 'mensageiro',  status: 'trabalhando', msg: 'Mensageiro foi para a mesa preparar o resumo.' },
+      { id: 'mensageiro',  status: 'concluido',   msg: 'Mensageiro concluiu e foi para a área de concluídos.' }
+    ];
+
+    function alternarDemo() {
+      if (modoAoVivo) {
+        modoAoVivo = false;
+        pararPollingHooks();
+        atualizarInterfaceModo();
+      }
+      if (demoAtivo) {
+        pararDemo();
+        registrarLog('Simulação pausada.');
+      } else {
+        iniciarDemo();
+      }
+    }
+
+    function iniciarDemo() {
+      demoAtivo = true;
+      demoPasso = 0;
+      const btn = document.getElementById('btnDemo');
+      const txt = document.getElementById('btnDemoTexto');
+      if (btn && txt) {
+        btn.className = 'ac-btn ac-btn-terracota';
+        txt.textContent = 'Parar simulação';
+      }
+
+      AGENTES.forEach(ag => mudarStatus(ag.id, 'esperando', true));
+      registrarLog('Iniciando simulação de equipe...');
+
+      executarPassoDemo();
+      demoTimer = setInterval(executarPassoDemo, 2400);
+    }
+
+    function executarPassoDemo() {
+      if (!demoAtivo) return;
+      if (demoPasso >= ROTEIRO_DEMO.length) {
+        demoPasso = 0;
+        AGENTES.forEach(ag => mudarStatus(ag.id, 'esperando', true));
+        registrarLog('Ciclo concluído! Reiniciando demonstração...');
+        return;
+      }
+
+      const passo = ROTEIRO_DEMO[demoPasso];
+      mudarStatus(passo.id, passo.status, true);
+      registrarLog(passo.msg);
+      demoPasso++;
+    }
+
+    function pararDemo() {
+      demoAtivo = false;
+      clearInterval(demoTimer);
+      demoTimer = null;
+      const btn = document.getElementById('btnDemo');
+      const txt = document.getElementById('btnDemoTexto');
+      if (btn && txt) {
+        btn.className = 'ac-btn ac-btn-verde';
+        txt.textContent = 'Simular dia de trabalho';
+      }
+    }
+
+    // =========================================================
+    // CENA 3D (Three.js)
+    // =========================================================
+    let scene, camera, renderer, controls;
+    const etiquetasAgentes = {};
+    const etiquetasZonas = [];
+
+    function iniciarCena3D() {
+      if (typeof THREE === 'undefined') {
+        document.getElementById('offlineError').style.display = 'flex';
+        return;
+      }
+
+      const container = document.getElementById('canvasContainer');
+      const canvas = document.getElementById('canvas3d');
+      const largura = container.clientWidth;
+      const altura = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xEDE4D3);
+      scene.fog = new THREE.Fog(0xEDE4D3, 18, 35);
+
+      camera = new THREE.PerspectiveCamera(42, largura / altura, 0.1, 100);
+      camera.position.set(0, 8.6, 11.6);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(largura, altura);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.maxPolarAngle = Math.PI / 2.15;
+      controls.minDistance = 6;
+      controls.maxDistance = 19;
+      controls.target.set(0, 0.6, 0);
+
+      const hemi = new THREE.HemisphereLight(0xFFFDF8, 0xD9C2A3, 0.9);
+      scene.add(hemi);
+
+      const sol = new THREE.DirectionalLight(0xFFF4DF, 0.85);
+      sol.position.set(6, 11, 7);
+      sol.castShadow = true;
+      sol.shadow.mapSize.width = 1024;
+      sol.shadow.mapSize.height = 1024;
+      sol.shadow.camera.near = 1;
+      sol.shadow.camera.far = 28;
+      sol.shadow.camera.left = -9;
+      sol.shadow.camera.right = 9;
+      sol.shadow.camera.top = 9;
+      sol.shadow.camera.bottom = -9;
+      scene.add(sol);
+
+      construirSala();
+      construirAreaMesa();
+      construirAreaSofa();
+      construirAreaConcluidos();
+      construirPersonagens();
+      criarEtiquetasFlutuantes();
+
+      window.addEventListener('resize', aoRedimensionar);
+      renderer.domElement.addEventListener('click', aoClicarCena);
+
+      animar();
+    }
+
+    function criarCaixa(w, h, d, cor, shadow = true) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.78 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = shadow;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    function construirSala() {
+      const pisoGeo = new THREE.BoxGeometry(13.2, 0.25, 8.8);
+      const pisoMat = new THREE.MeshStandardMaterial({ color: 0xDFBF96, roughness: 0.85 });
+      const piso = new THREE.Mesh(pisoGeo, pisoMat);
+      piso.position.set(0, -0.125, 0);
+      piso.receiveShadow = true;
+      scene.add(piso);
+
+      for (let z = -3.5; z <= 3.5; z += 1.0) {
+        const linha = criarCaixa(13.0, 0.01, 0.03, 0xC8A57B, false);
+        linha.position.set(0, 0.005, z);
+        scene.add(linha);
+      }
+
+      const paredeFundo = criarCaixa(13.2, 4.0, 0.25, 0xFAF1DF, false);
+      paredeFundo.position.set(0, 2.0, -4.4);
+      paredeFundo.receiveShadow = true;
+      scene.add(paredeFundo);
+
+      const rodapeFundo = criarCaixa(13.2, 0.65, 0.28, 0xD2B086, false);
+      rodapeFundo.position.set(0, 0.325, -4.38);
+      scene.add(rodapeFundo);
+
+      const paredeEsq = criarCaixa(0.25, 4.0, 8.8, 0xF5EAD5, false);
+      paredeEsq.position.set(-6.6, 2.0, 0);
+      paredeEsq.receiveShadow = true;
+      scene.add(paredeEsq);
+
+      const molduraJanela = criarCaixa(2.2, 1.5, 0.08, 0x8B6447);
+      molduraJanela.position.set(-3.7, 2.35, -4.24);
+      scene.add(molduraJanela);
+
+      const vidroJanela = criarCaixa(1.95, 1.25, 0.1, 0xB8E1F4, false);
+      vidroJanela.position.set(-3.7, 2.35, -4.22);
+      scene.add(vidroJanela);
+
+      const divV = criarCaixa(0.06, 1.25, 0.12, 0x8B6447, false);
+      divV.position.set(-3.7, 2.35, -4.21);
+      scene.add(divV);
+      const divH = criarCaixa(1.95, 0.06, 0.12, 0x8B6447, false);
+      divH.position.set(-3.7, 2.35, -4.21);
+      scene.add(divH);
+
+      criarPlantinha(-5.7, -3.5);
+    }
+
+    function criarPlantinha(x, z) {
+      const grupo = new THREE.Group();
+      const vaso = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.24, 0.45, 14),
+        new THREE.MeshStandardMaterial({ color: 0xD97A54, roughness: 0.7 })
+      );
+      vaso.position.y = 0.225;
+      vaso.castShadow = true;
+      grupo.add(vaso);
+
+      const folhaMat = new THREE.MeshStandardMaterial({ color: 0x6BA368, roughness: 0.7 });
+      [
+        [0, 0.65, 0, 0.28],
+        [-0.18, 0.58, 0.12, 0.2],
+        [0.18, 0.60, -0.1, 0.21],
+        [0.05, 0.75, 0.14, 0.18]
+      ].forEach(([ox, oy, oz, r]) => {
+        const folha = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), folhaMat);
+        folha.position.set(ox, oy, oz);
+        folha.castShadow = true;
+        grupo.add(folha);
+      });
+
+      grupo.position.set(x, 0, z);
+      scene.add(grupo);
+    }
+
+    function construirAreaMesa() {
+      const tapete = criarCaixa(5.7, 0.04, 3.2, 0xCBE6C7, false);
+      tapete.position.set(-2.65, 0.02, 1.0);
+      scene.add(tapete);
+
+      const tampo = criarCaixa(5.4, 0.14, 1.25, 0xA87951);
+      tampo.position.set(-2.65, 0.85, 0.35);
+      scene.add(tampo);
+
+      [[-5.15, -0.15], [-5.15, 0.85], [-0.15, -0.15], [-0.15, 0.85]].forEach(([px, pz]) => {
+        const pe = criarCaixa(0.14, 0.82, 0.14, 0x7A5438);
+        pe.position.set(px, 0.41, pz);
+        scene.add(pe);
+      });
+
+      [-4.75, -3.35, -1.95, -0.55].forEach(cx => {
+        const base = criarCaixa(0.52, 0.04, 0.36, 0xECE8E1);
+        base.position.set(cx, 0.94, 0.48);
+        scene.add(base);
+        const tela = criarCaixa(0.52, 0.34, 0.03, 0x6EA8C8);
+        tela.position.set(cx, 1.11, 0.31);
+        tela.rotation.x = 0.18;
+        scene.add(tela);
+
+        const assento = criarCaixa(0.54, 0.1, 0.5, 0x78AD74);
+        assento.position.set(cx, 0.48, 1.6);
+        scene.add(assento);
+        const encosto = criarCaixa(0.54, 0.54, 0.1, 0x6BA368);
+        encosto.position.set(cx, 0.78, 1.82);
+        scene.add(encosto);
+      });
+
+      const suporte = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.16, 0.16, 12),
+        new THREE.MeshStandardMaterial({ color: 0x6E4E37 })
+      );
+      suporte.position.set(-5.1, 1.0, 0.05);
+      scene.add(suporte);
+      const globo = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 14, 14),
+        new THREE.MeshStandardMaterial({ color: 0x6EA8C8, roughness: 0.5 })
+      );
+      globo.position.set(-5.1, 1.22, 0.05);
+      globo.castShadow = true;
+      scene.add(globo);
+    }
+
+    function construirAreaSofa() {
+      const tapete = criarCaixa(5.0, 0.04, 2.8, 0xCDE5F2, false);
+      tapete.position.set(0.4, 0.02, -2.25);
+      scene.add(tapete);
+
+      const baseSofa = criarCaixa(3.6, 0.42, 1.05, 0x6EA8C8);
+      baseSofa.position.set(0.0, 0.28, -2.95);
+      scene.add(baseSofa);
+
+      const encostoSofa = criarCaixa(3.6, 0.85, 0.28, 0x5B94B5);
+      encostoSofa.position.set(0.0, 0.72, -3.35);
+      scene.add(encostoSofa);
+
+      const bracoEsq = criarCaixa(0.28, 0.65, 1.05, 0x5B94B5);
+      bracoEsq.position.set(-1.77, 0.45, -2.95);
+      scene.add(bracoEsq);
+
+      const bracoDir = criarCaixa(0.28, 0.65, 1.05, 0x5B94B5);
+      bracoDir.position.set(1.77, 0.45, -2.95);
+      scene.add(bracoDir);
+
+      [-1.05, 0, 1.05].forEach(ax => {
+        const almofada = criarCaixa(0.68, 0.35, 0.2, 0xFFF5DF);
+        almofada.position.set(ax, 0.68, -3.12);
+        almofada.rotation.x = -0.15;
+        scene.add(almofada);
+      });
+
+      // Poltrona extra aconchegante para a 4ª vaga de espera
+      const poltronaGroup = new THREE.Group();
+      const pBase = criarCaixa(0.95, 0.4, 0.9, 0x9B84C4);
+      pBase.position.set(0, 0.26, 0);
+      const pEncosto = criarCaixa(0.95, 0.8, 0.24, 0x826AAD);
+      pEncosto.position.set(0, 0.65, -0.35);
+      poltronaGroup.add(pBase, pEncosto);
+      poltronaGroup.position.set(2.55, 0, -2.05);
+      poltronaGroup.rotation.y = -Math.PI / 5;
+      scene.add(poltronaGroup);
+
+      const mesinha = criarCaixa(1.4, 0.08, 0.65, 0xC69A6B);
+      mesinha.position.set(0.0, 0.35, -1.45);
+      scene.add(mesinha);
+      const peMesinha = criarCaixa(0.9, 0.3, 0.35, 0x8F6746);
+      peMesinha.position.set(0.0, 0.16, -1.45);
+      scene.add(peMesinha);
+    }
+
+    function construirAreaConcluidos() {
+      const tapete = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.05, 2.05, 0.04, 28),
+        new THREE.MeshStandardMaterial({ color: 0xF5D8C9, roughness: 0.9 })
+      );
+      tapete.position.set(3.85, 0.02, 1.2);
+      tapete.receiveShadow = true;
+      scene.add(tapete);
+
+      const quadro = criarCaixa(2.3, 1.4, 0.1, 0x6BA368);
+      quadro.position.set(3.8, 2.25, -4.24);
+      scene.add(quadro);
+
+      const moldura = criarCaixa(2.48, 1.58, 0.07, 0x8B6447);
+      moldura.position.set(3.8, 2.25, -4.27);
+      scene.add(moldura);
+
+      [
+        [3.1, 2.45, 0xFFF3B0],
+        [3.8, 2.50, 0xE4F2E2],
+        [4.4, 2.35, 0xFBE6DC],
+        [3.4, 1.95, 0xE3F1F8]
+      ].forEach(([px, py, cor]) => {
+        const nota = criarCaixa(0.42, 0.36, 0.04, cor, false);
+        nota.position.set(px, py, -4.17);
+        scene.add(nota);
+      });
+
+      const mesa = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.65, 0.08, 20),
+        new THREE.MeshStandardMaterial({ color: 0xB9875B, roughness: 0.75 })
+      );
+      mesa.position.set(4.8, 0.72, -0.35);
+      mesa.castShadow = true;
+      scene.add(mesa);
+
+      const pe = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.18, 0.7, 12),
+        new THREE.MeshStandardMaterial({ color: 0x7A5438 })
+      );
+      pe.position.set(4.8, 0.36, -0.35);
+      scene.add(pe);
+
+      const xicara = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.11, 0.09, 0.16, 12),
+        new THREE.MeshStandardMaterial({ color: 0xFFFDF8 })
+      );
+      xicara.position.set(4.75, 0.84, -0.35);
+      scene.add(xicara);
+
+      criarPlantinha(5.7, -3.3);
+    }
+
+    function construirPersonagens() {
+      AGENTES.forEach((ag, index) => {
+        const grupo = new THREE.Group();
+
+        const anelGeo = new THREE.RingGeometry(0.42, 0.54, 24);
+        const anelMat = new THREE.MeshBasicMaterial({
+          color: STATUS_INFO[ag.status].corHex,
+          side: THREE.DoubleSide
+        });
+        const anel = new THREE.Mesh(anelGeo, anelMat);
+        anel.rotation.x = -Math.PI / 2;
+        anel.position.y = 0.05;
+        grupo.add(anel);
+        ag.anelRef = anel;
+
+        const corpo = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.35, 0.75, 16),
+          new THREE.MeshStandardMaterial({ color: ag.cor, roughness: 0.65 })
+        );
+        corpo.position.y = 0.42;
+        corpo.castShadow = true;
+        grupo.add(corpo);
+
+        const cabeca = new THREE.Mesh(
+          new THREE.SphereGeometry(0.32, 18, 18),
+          new THREE.MeshStandardMaterial({ color: 0xFFE5C8, roughness: 0.7 })
+        );
+        cabeca.position.y = 1.05;
+        cabeca.castShadow = true;
+        grupo.add(cabeca);
+
+        const olhoMat = new THREE.MeshStandardMaterial({ color: 0x3E2E21 });
+        const olhoEsq = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), olhoMat);
+        olhoEsq.position.set(-0.1, 1.08, 0.28);
+        const olhoDir = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), olhoMat);
+        olhoDir.position.set(0.1, 1.08, 0.28);
+        grupo.add(olhoEsq, olhoDir);
+
+        if (ag.acessorio === 'bone') {
+          const chapeu = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.28, 0.31, 0.16, 16),
+            new THREE.MeshStandardMaterial({ color: 0x4E89AC })
+          );
+          chapeu.position.y = 1.34;
+          grupo.add(chapeu);
+          const aba = criarCaixa(0.36, 0.04, 0.22, 0x4E89AC);
+          aba.position.set(0, 1.28, 0.22);
+          grupo.add(aba);
+        } else if (ag.acessorio === 'oculos') {
+          const oculosEsq = new THREE.Mesh(
+            new THREE.TorusGeometry(0.075, 0.015, 8, 16),
+            new THREE.MeshStandardMaterial({ color: 0x4A3525 })
+          );
+          oculosEsq.position.set(-0.1, 1.08, 0.31);
+          const oculosDir = oculosEsq.clone();
+          oculosDir.position.x = 0.1;
+          grupo.add(oculosEsq, oculosDir);
+        } else if (ag.acessorio === 'bolsa') {
+          const bolsa = criarCaixa(0.18, 0.24, 0.26, 0xB8603D);
+          bolsa.position.set(0.33, 0.42, 0);
+          grupo.add(bolsa);
+        } else if (ag.acessorio === 'coque') {
+          const cabeloMat = new THREE.MeshStandardMaterial({ color: 0x5A3D2B, roughness: 0.75 });
+          const coque = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), cabeloMat);
+          coque.position.set(0, 1.36, -0.14);
+          const prancheta = criarCaixa(0.24, 0.3, 0.05, 0xD7B894);
+          prancheta.position.set(-0.32, 0.56, 0.14);
+          prancheta.rotation.y = 0.3;
+          grupo.add(coque, prancheta);
+        }
+
+        const vagaInicial = VAGAS_POR_AREA[ag.status][ag.slotIndex];
+        grupo.position.set(vagaInicial.x, 0, vagaInicial.z);
+        grupo.rotation.y = vagaInicial.rotY;
+        grupo.userData.agentId = ag.id;
+
+        ag.meshRef = grupo;
+        ag.destino = { x: vagaInicial.x, z: vagaInicial.z, rotY: vagaInicial.rotY };
+        ag.faseAnim = index * 1.4;
+
+        scene.add(grupo);
+      });
+    }
+
+    function atualizarAnelStatus(ag) {
+      if (!ag.anelRef) return;
+      ag.anelRef.material.color.setHex(STATUS_INFO[ag.status].corHex);
+    }
+
+    function criarEtiquetasFlutuantes() {
+      const layer = document.getElementById('labelsLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+
+      ZONAS_3D.forEach(z => {
+        const div = document.createElement('div');
+        div.className = 'zone-label';
+        div.textContent = z.nome;
+        layer.appendChild(div);
+        etiquetasZonas.push({ info: z, el: div });
+      });
+
+      AGENTES.forEach(ag => {
+        const div = document.createElement('div');
+        div.className = 'agent-label';
+        layer.appendChild(div);
+        etiquetasAgentes[ag.id] = div;
+        atualizarEtiquetaAgente(ag);
+      });
+
+      atualizarEstiloEtiquetas();
+    }
+
+    function atualizarEtiquetaAgente(ag) {
+      const div = etiquetasAgentes[ag.id];
+      if (!div) return;
+      const st = STATUS_INFO[ag.status];
+      div.innerHTML = `
+        <div class="agent-label-nome">${ag.emoji} ${ag.nome}</div>
+        <div class="agent-label-funcao">${ag.funcao}</div>
+        <div class="agent-label-status" style="background:${st.corCss}; color:${st.corTexto};">
+          ${st.rotulo}
+        </div>
+      `;
+    }
+
+    function atualizarEstiloEtiquetas() {
+      AGENTES.forEach(ag => {
+        const div = etiquetasAgentes[ag.id];
+        if (!div) return;
+        div.classList.toggle('selecionado', ag.id === agenteSelecionadoId);
+      });
+    }
+
+    function projetarParaTela(x, y, z, largura, altura) {
+      const v = new THREE.Vector3(x, y, z);
+      v.project(camera);
+      if (v.z > 1) return null;
+      return {
+        x: (v.x * 0.5 + 0.5) * largura,
+        y: (-v.y * 0.5 + 0.5) * altura
+      };
+    }
+
+    function atualizarPosicaoEtiquetas() {
+      const container = document.getElementById('canvasContainer');
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+
+      etiquetasZonas.forEach(z => {
+        const p = projetarParaTela(z.info.x, z.info.y, z.info.z, w, h);
+        if (!p) {
+          z.el.style.display = 'none';
+        } else {
+          z.el.style.display = 'block';
+          z.el.style.left = `${p.x}px`;
+          z.el.style.top = `${p.y}px`;
+        }
+      });
+
+      AGENTES.forEach(ag => {
+        const div = etiquetasAgentes[ag.id];
+        if (!div || !ag.meshRef) return;
+        const pos = ag.meshRef.position;
+        const p = projetarParaTela(pos.x, pos.y + 1.65, pos.z, w, h);
+        if (!p) {
+          div.style.display = 'none';
+        } else {
+          div.style.display = 'block';
+          div.style.left = `${p.x}px`;
+          div.style.top = `${p.y}px`;
+        }
+      });
+    }
+
+    function animar() {
+      requestAnimationFrame(animar);
+      const t = performance.now() * 0.003;
+
+      AGENTES.forEach(ag => {
+        const mesh = ag.meshRef;
+        if (!mesh || !ag.destino) return;
+
+        const dx = ag.destino.x - mesh.position.x;
+        const dz = ag.destino.z - mesh.position.z;
+        const dist = Math.hypot(dx, dz);
+
+        if (dist > 0.04) {
+          mesh.position.x += dx * 0.07;
+          mesh.position.z += dz * 0.07;
+          mesh.position.y = Math.abs(Math.sin(t * 2.5 + ag.faseAnim)) * 0.14;
+
+          const anguloMov = Math.atan2(dx, dz);
+          mesh.rotation.y += (anguloMov - mesh.rotation.y) * 0.15;
+        } else {
+          mesh.position.x = ag.destino.x;
+          mesh.position.z = ag.destino.z;
+
+          if (ag.status === 'trabalhando') {
+            mesh.position.y = Math.sin(t * 2.4 + ag.faseAnim) * 0.03;
+          } else {
+            mesh.position.y = Math.sin(t * 1.1 + ag.faseAnim) * 0.02;
+          }
+
+          mesh.rotation.y += (ag.destino.rotY - mesh.rotation.y) * 0.12;
+        }
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+      atualizarPosicaoEtiquetas();
+    }
+
+    function aoClicarCena(event) {
+      if (!camera || !scene) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const mouse = new THREE.Vector2(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+      );
+
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(mouse, camera);
+
+      const meshes = AGENTES.map(a => a.meshRef).filter(Boolean);
+      const hits = raycaster.intersectObjects(meshes, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.agentId) {
+          obj = obj.parent;
+        }
+        if (obj && obj.userData.agentId) {
+          selecionarAgente(obj.userData.agentId);
+        }
+      }
+    }
+
+    function aoRedimensionar() {
+      const container = document.getElementById('canvasContainer');
+      if (!container || !camera || !renderer) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function resetarCamera() {
+      if (!camera || !controls) return;
+      camera.position.set(0, 8.6, 11.6);
+      controls.target.set(0, 0.6, 0);
+      controls.update();
+    }
+
+    // =========================================================
+    // CONVERSA COM A PSICÓLOGA ESCOLAR (LOCAL + SERVER /api/psicologa)
+    // =========================================================
+    const PSICOLOGA_STORAGE_KEY = 'sala_bolso_psicologa_chat_v1';
+    let mensagensPsicologa = [];
+
+    function abrirChatPsicologa() {
+      const modal = document.getElementById('modalPsicologa');
+      if (modal) modal.classList.add('aberto');
+      carregarChatPsicologa();
+      setTimeout(() => {
+        const campo = document.getElementById('campoPerguntaPsicologa');
+        if (campo) campo.focus();
+      }, 60);
+    }
+
+    function fecharChatPsicologa() {
+      const modal = document.getElementById('modalPsicologa');
+      if (modal) modal.classList.remove('aberto');
+    }
+
+    function usarSugestaoPsicologa(texto) {
+      const campo = document.getElementById('campoPerguntaPsicologa');
+      if (campo) {
+        campo.value = texto;
+        campo.focus();
+      }
+    }
+
+    function respostaPadraoPsicologaLocal(pergunta) {
+      const txt = pergunta.toLowerCase();
+      if (/(violencia|violência|abuso|agress|autoles|automutil|suicid|ameaça|ameaca|ferir|machucar)/.test(txt)) {
+        return '⚠️ Percebo que o que você está carregando é muito pesado. Antes de qualquer coisa: você não precisa passar por isso sozinho(a).\n\nSe estiver em crise agora, ligue para o CVV — 188, gratuito, 24 horas, sigilo total. Você também pode procurar o CAPS da sua cidade ou alguém de confiança. Existe cuidado disponível para você.';
+      }
+      if (/(sobrecarg|cansa|exaust|burnout|esgot|muito trabalho|peso|esgotad)/.test(txt)) {
+        return 'Que bom que você trouxe isso aqui. Cansaço que se acumula assim pesa de verdade — e faz sentido você estar sentindo isso.\n\nUma coisa de cada vez: o que é absolutamente essencial hoje? Só isso. O resto pode esperar.\n\nSe puder, dê uma pausa de 10 minutos longe de tudo — sai da cadeira, beba água, estira o pescoço. Parece pouco, mas o corpo agradece de verdade.\n\nMe conta mais: faz quanto tempo você está nesse ritmo?';
+      }
+      if (/(ansied|preocup|medo|pressa|pressão|tensão|nao consigo|não consigo|apertad)/.test(txt)) {
+        return 'Essa sensação de aperto no peito, pensamentos que não param — eu entendo. Ansiedade em sala de aula tem um peso muito específico.\n\nTente agora, se puder: inspire devagar por 4 segundos, segure um pouquinho, solte em 6. Faça isso 3 ou 4 vezes. Não resolve tudo, mas ajuda o corpo a sair do modo alerta.\n\nO que está pesando mais nessa semana? Pode me contar.';
+      }
+      if (/(desligar|sono|dormir|fim de semana|casa|culpa|pausa|descanso|descansar)/.test(txt)) {
+        return 'Descanso não é preguiça, nem abandono — é parte do trabalho de cuidar de gente. Você precisa disso.\n\nUma dica que ajuda muito: crie um pequeno ritual de encerramento do dia. Pode ser fechar o computador com intenção, lavar o rosto, dar uma caminhada curta. O corpo entende esse sinal.\n\nVocê tem conseguido fazer alguma coisa que te dá prazer fora da escola ultimamente?';
+      }
+      if (/(trist|choran|choro|chorei|solidão|sozinho|sozinha|desmotiv|sem vontade)/.test(txt)) {
+        return 'Obrigada por compartilhar isso comigo. Tristeza que fica não deve ser ignorada — e está certo buscar esse espaço.\n\nNão precisa ter uma explicação perfeita para o que está sentindo. Às vezes o cansaço emocional é assim: difícil de nomear, mas real.\n\nVocê está conseguindo conversar com alguém sobre isso fora daqui?';
+      }
+      if (/(raiv|irritad|frustrad|nervos|brav|impacient)/.test(txt)) {
+        return 'Irritação acumulada é sinal de que alguma coisa está esgotando você — e faz sentido. Professor carrega muito, e raramente tem espaço para reconhecer isso.\n\nO que aconteceu hoje que mexeu com você? Me conta sem filtro — aqui é um espaço seguro.';
+      }
+      return 'Obrigada por estar aqui e por compartilhar um pouquinho de como você está.\n\nEste espaço é só seu — sem julgamento, sem pressa. Me conta mais: o que está pesando ou o que você precisaria nesse momento?';
+    }
+
+    async function carregarChatPsicologa() {
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const resp = await fetch('./psicologa-chat.json?t=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const dados = await resp.json();
+            if (Array.isArray(dados.mensagens)) {
+              mensagensPsicologa = dados.mensagens;
+              renderizarChatPsicologa();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const bruto = localStorage.getItem(PSICOLOGA_STORAGE_KEY);
+        if (bruto) {
+          mensagensPsicologa = JSON.parse(bruto);
+        } else {
+          mensagensPsicologa = [{
+            autor: 'psicologa',
+            texto: 'Olá, professor! Que bom ter você por aqui.\n\nEste cantinho é só seu — um espaço de escuta, pausa e cuidado. Sem julgamento, sem pressa.\n\nMe conta: como você está hoje de verdade?',
+            data: '28/11/2026'
+          }];
+        }
+      } catch (e) {
+        mensagensPsicologa = [];
+      }
+      renderizarChatPsicologa();
+    }
+
+    function renderizarChatPsicologa() {
+      const box = document.getElementById('chatMensagensPsicologa');
+      if (!box) return;
+      box.innerHTML = mensagensPsicologa.map(m => {
+        const isProf = m.autor === 'professor';
+        return `
+          <div class="chat-msg ${isProf ? 'professor' : 'psicologa'}">
+            <div class="chat-msg-meta">${isProf ? '👨‍🏫 Professor' : '🧠 Psicóloga (Bem-estar)'} • ${escaparHtml(m.data || '')}</div>
+            <div>${escaparHtml(m.texto)}</div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function enviarPerguntaPsicologa(event) {
+      event.preventDefault();
+      const campo = document.getElementById('campoPerguntaPsicologa');
+      if (!campo) return;
+      const pergunta = campo.value.trim();
+      if (!pergunta) return;
+      campo.value = '';
+
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const resp = await fetch('/api/psicologa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ acao: 'enviar', pergunta })
+          });
+          if (resp.ok) {
+            const dados = await resp.json();
+            if (Array.isArray(dados.mensagens)) {
+              mensagensPsicologa = dados.mensagens;
+              renderizarChatPsicologa();
+              buscarStatusHooks();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Fallback local (file:/// ou modo simulado)
+      const agora = '28/11/2026';
+      mensagensPsicologa.push({ autor: 'professor', texto: pergunta, data: agora });
+      mensagensPsicologa.push({ autor: 'psicologa', texto: respostaPadraoPsicologaLocal(pergunta), data: agora });
+      localStorage.setItem(PSICOLOGA_STORAGE_KEY, JSON.stringify(mensagensPsicologa));
+      renderizarChatPsicologa();
+
+      if (!modoAoVivo) {
+        mudarStatus('psicologa', 'trabalhando', true);
+        setTimeout(() => mudarStatus('psicologa', 'concluido', true), 1200);
+      }
+    }
+
+    async function limparChatPsicologa() {
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const resp = await fetch('/api/psicologa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ acao: 'limpar' })
+          });
+          if (resp.ok) {
+            const dados = await resp.json();
+            mensagensPsicologa = dados.mensagens || [];
+            renderizarChatPsicologa();
+            return;
+          }
+        } catch (e) {}
+      }
+      localStorage.removeItem(PSICOLOGA_STORAGE_KEY);
+      carregarChatPsicologa();
+    }
+
+    function copiarParaChatIA() {
+      const ultimaProf = [...mensagensPsicologa].reverse().find(m => m.autor === 'professor');
+      const campo = document.getElementById('campoPerguntaPsicologa');
+      const texto = (ultimaProf && ultimaProf.texto) || (campo && campo.value.trim()) || '';
+      const msg = texto
+        ? `Psicóloga (saúde mental do professor), quero conversar sobre como estou me sentindo: ${texto}`
+        : 'Psicóloga (saúde mental do professor), quero um momento de acolhimento e cuidado com meu bem-estar.';
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => {
+          const btnTxt = document.getElementById('textoBtnCopiarIA');
+          if (btnTxt) {
+            btnTxt.textContent = 'Copiado! Cole no chat';
+            setTimeout(() => { btnTxt.textContent = 'Copiar para aprofundar no chat'; }, 2400);
+          }
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      iniciarCena3D();
+      atualizarInterfaceModo();
+      if (modoAoVivo) {
+        iniciarPollingHooks();
+      }
+    });
+  </script>
+</body>
+</html>
