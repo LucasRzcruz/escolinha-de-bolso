@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de Aula de Bolso — História</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Paleta acolhedora inspirada em Animal Crossing: creme, madeira suave, verde folha, terracota e azul-céu */
+    :root {
+      --bg-creme: #FAF4E8;
+      --card-creme: #FFFDF8;
+      --madeira-borda: #D7B894;
+      --madeira-escura: #6E4E37;
+      --madeira-suave: #EEDBBF;
+      --verde-folha: #6BA368;
+      --verde-claro: #E4F2E2;
+      --terracota: #D97A54;
+      --terracota-claro: #FBE6DC;
+      --azul-ceu: #6EA8C8;
+      --azul-claro: #E3F1F8;
+      --texto-principal: #3E332A;
+      --texto-suave: #756558;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-creme);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(110, 168, 200, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(107, 163, 104, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(217, 122, 84, 0.10) 0%, transparent 36%);
+      color: var(--texto-principal);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Cartões táteis estilo ficha de campo / bloco de notas acolhedor */
+    .ac-card {
+      background-color: var(--card-creme);
+      border: 2.5px solid var(--madeira-borda);
+      border-radius: 26px;
+      box-shadow: 0 6px 0 rgba(183, 152, 118, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ac-card-interativa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(183, 152, 118, 0.34);
+    }
+
+    .ac-card-selecionada {
+      border-color: var(--verde-folha);
+      box-shadow: 0 7px 0 rgba(107, 163, 104, 0.28);
+      background-color: #FCFFF9;
+    }
+
+    .ac-pill {
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .ac-btn {
+      border-radius: 18px;
+      border-bottom: 4px solid rgba(62, 51, 42, 0.18);
+      transition: transform 0.12s ease, filter 0.15s ease, border-bottom-width 0.12s ease;
+    }
+
+    .ac-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .ac-btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .ac-input, .ac-textarea, .ac-select {
+      background-color: #FFFDF8;
+      border: 2px solid var(--madeira-borda);
+      border-radius: 16px;
+      color: var(--texto-principal);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ac-input:focus, .ac-textarea:focus, .ac-select:focus {
+      outline: none;
+      border-color: var(--azul-ceu);
+      box-shadow: 0 0 0 3px rgba(110, 168, 200, 0.22);
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EBDC;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D7B894;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-7">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- 1. CABEÇALHO LEVE E ACOLHEDOR -->
+    <header class="ac-card p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs sm:text-sm font-semibold rounded-full bg-[#E4F2E2] text-[#2F632D] border border-[#B9DEB6]">
+              <span>🍃</span>
+              <span>História • Fundamental 2 e Médio</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs sm:text-sm font-semibold rounded-full bg-[#E3F1F8] text-[#2B5B75] border border-[#BBDCEE]">
+              <span>📅</span>
+              <span id="dataHojeBadge">28/11/2026</span>
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#4A3525] flex items-center gap-2.5">
+            <span>🏡</span>
+            <span>Sala de Aula de Bolso</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#6D5B4C] max-w-2xl">
+            Seu cantinho calmo para acompanhar as aulas, registrar ajustes do dia e responder às dúvidas rápidas dos agentes no seu ritmo.
+          </p>
+        </div>
+
+        <!-- Selo discreto de controle humano e privacidade -->
+        <div class="lg:max-w-sm rounded-2xl p-3.5 bg-[#FAF2E3] border-2 border-[#E3C9A8] text-xs sm:text-sm text-[#5A4738] space-y-1">
+          <div class="font-bold text-[#473323] flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Sob seu controle e revisão</span>
+          </div>
+          <p class="leading-relaxed text-[#6B5849]">
+            As respostas e planos ficam sob sua revisão. Sem nomes reais de alunos, sem laudos ou diagnósticos — apenas códigos como <code class="px-1.5 py-0.5 rounded bg-[#EFE2CE] font-semibold text-[#4A3525]">7A-01</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra inferior do cabeçalho: status de salvamento + restaurar exemplo -->
+      <div class="mt-4 pt-3.5 border-t-2 border-dashed border-[#E8D6BE] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div id="statusSalvamento" class="inline-flex items-center gap-2 text-[#3D6E3B] font-medium">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#6BA368] inline-block"></span>
+          <span>Alterações salvas automaticamente neste navegador</span>
+        </div>
+
+        <button
+          type="button"
+          id="btnRestaurarExemplo"
+          class="ac-btn px-3.5 py-2 bg-[#FBE6DC] text-[#8A3F21] border border-[#E8B8A3] font-semibold text-xs sm:text-sm cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span>↺</span>
+          <span>Restaurar dados de exemplo</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. NAVEGAÇÃO ENTRE DUAS ABAS PRINCIPAIS COM CONTADORES VISUAIS -->
+    <nav aria-label="Visões principais do painel" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+      <button
+        type="button"
+        id="tabAulas"
+        onclick="trocarAba('aulas')"
+        class="ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-[#E4F2E2] border border-[#B9DEB6] flex items-center justify-center text-xl shrink-0">
+            📚
+          </span>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-semibold text-[#3F2E21]">
+              Aulas e Acompanhamento
+            </div>
+            <div class="text-xs sm:text-sm text-[#6F5D4E]">
+              Plano, variações de turma, adaptação visual e anotações
+            </div>
+          </div>
+        </div>
+        <span
+          id="contadorAulas"
+          class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-[#E4F2E2] text-[#2F632D] border border-[#B5DBA4] shrink-0"
+        >
+          0 aulas
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="tabDuvidas"
+        onclick="trocarAba('duvidas')"
+        class="ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-[#E3F1F8] border border-[#BBDCEE] flex items-center justify-center text-xl shrink-0">
+            💬
+          </span>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-semibold text-[#3F2E21]">
+              Dúvidas dos Agentes
+            </div>
+            <div class="text-xs sm:text-sm text-[#6F5D4E]">
+              Pendências rápidas de calendário, turma e recursos
+            </div>
+          </div>
+        </div>
+        <span
+          id="contadorDuvidas"
+          class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-[#FBE6DC] text-[#8E3F20] border border-[#E8B8A3] shrink-0"
+        >
+          0 abertas
+        </span>
+      </button>
+    </nav>
+
+    <!-- Mensagem discreta de aviso dentro da página (sem alert()) -->
+    <div id="avisoToast" class="hidden rounded-2xl px-4 py-3 bg-[#E4F2E2] border-2 border-[#A8D5A6] text-[#2B5C29] text-sm font-medium flex items-center justify-between gap-2">
+      <span id="avisoToastTexto">Pronto!</span>
+      <button type="button" onclick="esconderAviso()" class="text-xs font-bold underline cursor-pointer">Fechar</button>
+    </div>
+
+    <!-- =========================================================
+         VISÃO 1: AULAS E ACOMPANHAMENTO
+    ========================================================== -->
+    <main id="secaoAulas" class="space-y-4">
+      <!-- Resumo rápido do status das aulas -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="ac-card p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[#736153] font-medium">Planejadas</div>
+            <div id="resumoPlanejada" class="text-xl font-bold text-[#2B5B75]">0</div>
+          </div>
+          <span class="text-xl">📝</span>
+        </div>
+        <div class="ac-card p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[#736153] font-medium">Em andamento</div>
+            <div id="resumoAndamento" class="text-xl font-bold text-[#8E5A17]">0</div>
+          </div>
+          <span class="text-xl">🌿</span>
+        </div>
+        <div class="ac-card p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[#736153] font-medium">Concluídas</div>
+            <div id="resumoConcluida" class="text-xl font-bold text-[#2F632D]">0</div>
+          </div>
+          <span class="text-xl">✅</span>
+        </div>
+        <div class="ac-card p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[#736153] font-medium">Eventualidade</div>
+            <div id="resumoAjuste" class="text-xl font-bold text-[#8E3F20]">0</div>
+          </div>
+          <span class="text-xl">📌</span>
+        </div>
+      </div>
+
+      <!-- Grade principal: lista de aulas à esquerda + painel de acompanhamento à direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Coluna esquerda: lista de aulas -->
+        <section class="lg:col-span-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h2 class="font-display text-lg sm:text-xl font-semibold text-[#4A3525]">
+              Aulas cadastradas
+            </h2>
+            <select
+              id="filtroTurma"
+              onchange="renderizarAulas()"
+              aria-label="Filtrar aulas por turma"
+              class="ac-select px-3 py-1.5 text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              <option value="TODAS">Todas as turmas</option>
+            </select>
+          </div>
+
+          <div id="listaAulas" class="space-y-3">
+            <!-- Preenchido via JavaScript -->
+          </div>
+        </section>
+
+        <!-- Coluna direita: painel detalhado de acompanhamento da aula selecionada -->
+        <section id="painelDetalheAula" class="lg:col-span-7 ac-card p-5 sm:p-6 space-y-5">
+          <!-- Preenchido via JavaScript -->
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         VISÃO 2: DÚVIDAS DOS AGENTES
+    ========================================================== -->
+    <section id="secaoDuvidas" class="hidden space-y-5">
+      <!-- Barra superior de filtros e botão para adicionar nova dúvida/lembrete -->
+      <div class="ac-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="filtroDuvidasAbertas"
+            onclick="setFiltroDuvidas('abertas')"
+            class="ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer"
+          >
+            Em aberto (<span id="countFiltroAbertas">0</span>)
+          </button>
+          <button
+            type="button"
+            id="filtroDuvidasResolvidas"
+            onclick="setFiltroDuvidas('resolvidas')"
+            class="ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer"
+          >
+            Respondidas / Resolvidas (<span id="countFiltroResolvidas">0</span>)
+          </button>
+          <button
+            type="button"
+            id="filtroDuvidasTodas"
+            onclick="setFiltroDuvidas('todas')"
+            class="ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer"
+          >
+            Todas (<span id="countFiltroTodas">0</span>)
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="alternarFormularioNovaDuvida()"
+          class="ac-btn px-4 py-2.5 bg-[#6BA368] text-white font-semibold text-xs sm:text-sm cursor-pointer inline-flex items-center justify-center gap-2"
+        >
+          <span>➕</span>
+          <span>Nova dúvida ou lembrete</span>
+        </button>
+      </div>
+
+      <!-- Formulário rápido para adicionar nova dúvida/lembrete -->
+      <div id="formNovaDuvidaContainer" class="hidden ac-card p-5 space-y-4 bg-[#FCF9F2]">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-semibold text-[#4A3525]">
+            Registrar dúvida ou lembrete rápido para os agentes
+          </h3>
+          <button type="button" onclick="alternarFormularioNovaDuvida()" class="text-sm text-[#756558] hover:underline cursor-pointer">
+            Cancelar
+          </button>
+        </div>
+
+        <form onsubmit="adicionarNovaDuvida(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="novoAgente" class="block text-xs font-semibold text-[#5C493A] mb-1">
+              Agente
+            </label>
+            <select id="novoAgente" class="ac-select w-full px-3 py-2 text-sm">
+              <option value="Coordenador">Coordenador</option>
+              <option value="Planejador">Planejador</option>
+              <option value="Mensageiro">Mensageiro</option>
+              <option value="Psicóloga (Bem-estar)">Psicóloga (Bem-estar)</option>
+              <option value="Adaptação / Leitura">Adaptação / Leitura</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="novaTurmaContexto" class="block text-xs font-semibold text-[#5C493A] mb-1">
+              Turma ou contexto (opcional)
+            </label>
+            <input
+              type="text"
+              id="novaTurmaContexto"
+              placeholder="Ex.: 7º ano A, 1º bimestre, Calendário"
+              class="ac-input w-full px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="novaPrioridade" class="block text-xs font-semibold text-[#5C493A] mb-1">
+              Tipo de pendência
+            </label>
+            <select id="novaPrioridade" class="ac-select w-full px-3 py-2 text-sm">
+              <option value="Calendário / Bimestre">Calendário / Bimestre</option>
+              <option value="Recursos da sala">Recursos da sala</option>
+              <option value="Adaptação / Leitura">Adaptação / Leitura</option>
+              <option value="Ajuste de aula">Ajuste de aula</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-3">
+            <label for="novaPerguntaTexto" class="block text-xs font-semibold text-[#5C493A] mb-1">
+              Pergunta ou lembrete
+            </label>
+            <textarea
+              id="novaPerguntaTexto"
+              rows="2"
+              required
+              placeholder="Ex.: Confirmar se a impressão da atividade visual do 7º ano A será feita na escola ou no caderno."
+              class="ac-textarea w-full px-3 py-2 text-sm"
+            ></textarea>
+          </div>
+
+          <div class="sm:col-span-3 flex justify-end">
+            <button
+              type="submit"
+              class="ac-btn px-5 py-2.5 bg-[#6EA8C8] text-white font-semibold text-sm cursor-pointer"
+            >
+              Salvar na lista de dúvidas
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de dúvidas dos agentes -->
+      <div id="listaDuvidas" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // CHAVES E DADOS INICIAIS DE EXEMPLO (SEM DADOS SENSÍVEIS)
+    // =========================================================
+    const STORAGE_KEY = 'sala_de_aula_bolso_historia_v1';
+    const DATA_FIXA_CABECALHO = '28/11/2026';
+
+    const STATUS_AULA_META = {
+      'Planejada': {
+        emoji: '📝',
+        bg: 'bg-[#E3F1F8]',
+        text: 'text-[#265670]',
+        border: 'border-[#B4D8EC]'
+      },
+      'Em andamento': {
+        emoji: '🌿',
+        bg: 'bg-[#FFF3D6]',
+        text: 'text-[#7D5112]',
+        border: 'border-[#ECD08E]'
+      },
+      'Concluída': {
+        emoji: '✅',
+        bg: 'bg-[#E4F2E2]',
+        text: 'text-[#2D612B]',
+        border: 'border-[#B2DBA2]'
+      },
+      'Ajuste/Eventualidade': {
+        emoji: '📌',
+        bg: 'bg-[#FBE6DC]',
+        text: 'text-[#893C1E]',
+        border: 'border-[#E7B59F]'
+      }
+    };
+
+    const AGENTE_META = {
+      'Coordenador': { emoji: '🧭', badge: 'bg-[#E3F1F8] text-[#285974] border-[#BBDCEE]' },
+      'Planejador': { emoji: '📐', badge: 'bg-[#E4F2E2] text-[#2F632D] border-[#B9DEB6]' },
+      'Mensageiro': { emoji: '✉️', badge: 'bg-[#FFF2D6] text-[#7D5214] border-[#ECD092]' },
+      'Psicóloga (Bem-estar)': { emoji: '🧠', badge: 'bg-[#F2ECFA] text-[#5B3E85] border-[#D3C2EC]' },
+      'Adaptação / Leitura': { emoji: '🧩', badge: 'bg-[#FBE6DC] text-[#8B3E20] border-[#E8B8A3]' }
+    };
+
+    function criarDadosExemplo() {
+      return {
+        abaAtiva: 'aulas',
+        filtroTurma: 'TODAS',
+        filtroDuvidas: 'abertas',
+        aulaSelecionadaId: 'aula-7a-1',
+        aulas: [
+          {
+            id: 'aula-7a-1',
+            turma: '7º ano A',
+            nivel: 'Fundamental 2',
+            bimestre: '1º bimestre',
+            contagemAula: 'Aula 1 de [A definir]',
+            tema: 'Monarquia Romana',
+            status: 'Planejada',
+            explicacao: 'Apresentar a formação inicial de Roma e a fase da Monarquia com linguagem simples e apoiada em linha do tempo visual, destacando como o poder se concentrava no rei e como esse período se encerrou.',
+            interacao: 'Dinâmica em dupla ou trio: comparar duas situações curtas (decisão concentrada vs. decisão compartilhada) para relacionar com o poder do rei e encerrar com uma palavra-chave por dupla.',
+            variacoesTurmaRecursos: 'Turmas com leitura mais lenta ou dispersão: blocos curtos de fala e tópicos diretos na lousa. Com projetor/internet: mapa simples e imagem de apoio. Sem projetor/internet: esquema no quadro. Com impressão: folha curta; sem impressão: copiar itens curtos no caderno.',
+            versaoVisualCurta: 'Texto curto de 3 frases com apoio visual + complete com quadro de palavras (REI, ROMA, MONARQUIA) + 2 questões de marcar com X + circular palavras que combinam com o tema.',
+            observacaoProfessor: 'Conferir na véspera se haverá impressão ou se a atividade curta irá para o quadro.'
+          },
+          {
+            id: 'aula-7a-2',
+            turma: '7º ano A',
+            nivel: 'Fundamental 2',
+            bimestre: '1º bimestre',
+            contagemAula: 'Aula 2 de [A definir]',
+            tema: 'Da Monarquia à República em Roma',
+            status: 'Planejada',
+            explicacao: 'Retomar brevemente o papel do rei na Monarquia e explicar de forma acessível o que mudou quando o poder passou a ser dividido em cargos temporários na República.',
+            interacao: 'Jogo rápido "Antes e depois": os alunos levantam um cartão ou respondem em dupla se a frase combina mais com a Monarquia ou com a transição para a República.',
+            variacoesTurmaRecursos: 'Para quem tem dificuldade de leitura: frases curtas e destaque em negrito nas palavras-chave. Sem recursos digitais: quadro comparativo simples em duas colunas no quadro.',
+            versaoVisualCurta: 'Quadro com 2 colunas curtas + ligar ou marcar a opção correta com caixas claras + 1 frase curta para completar.',
+            observacaoProfessor: ''
+          },
+          {
+            id: 'aula-1em-1',
+            turma: '1ª série EM',
+            nivel: 'Ensino Médio',
+            bimestre: '1º bimestre',
+            contagemAula: 'Aula 1 de [A definir]',
+            tema: 'Poder, memória e narrativa na Antiguidade Clássica',
+            status: 'Em andamento',
+            explicacao: 'Conversar sobre como relatos antigos misturam memória, mito e interesses políticos ao explicar origens e formas de governo, diferenciando o relato da época da análise histórica.',
+            interacao: 'Roda guiada por perguntas curtas: o que um relato tradicional valoriza e o que fica de fora? Grupos de 3 montam uma síntese de duas linhas.',
+            variacoesTurmaRecursos: 'Se a turma estiver silenciosa: sortear duplas com pergunta-gancho. Sem internet na sala: trabalhar apenas com os trechos curtos levados no papel ou no quadro.',
+            versaoVisualCurta: 'Resumo em tópicos curtos + comparação visual em caixas + múltipla escolha direta com foco nas ideias centrais.',
+            observacaoProfessor: 'A turma participou bem na discussão inicial; manter o ritmo em blocos curtos.'
+          },
+          {
+            id: 'aula-8a-1',
+            turma: '8º ano B',
+            nivel: 'Fundamental 2',
+            bimestre: '1º bimestre',
+            contagemAula: 'Aula 1 de [A definir]',
+            tema: 'Organização social e cotidiano no mundo moderno',
+            status: 'Ajuste/Eventualidade',
+            explicacao: 'Introduzir o tema do bimestre apresentando como diferentes grupos viviam, trabalhavam e se organizavam no cotidiano, conectando o conteúdo ao projeto bimestral.',
+            interacao: 'Mapa mental coletivo no quadro a partir de palavras trazidas pelos alunos após uma leitura guiada em voz alta.',
+            variacoesTurmaRecursos: 'Em caso de atividade externa ou troca de horário: condensar em atividade-relâmpago de 15 minutos e manter o restante para a próxima aula.',
+            versaoVisualCurta: 'Cartão visual com 4 palavras-guia + completar frases curtas com banco de palavras + identificação de intrusas.',
+            observacaoProfessor: 'Atenção: verificar possível alteração de horário na semana da escola.'
+          }
+        ],
+        duvidas: [
+          {
+            id: 'duv-1',
+            agente: 'Planejador',
+            contexto: '7º ano A • 1º bimestre',
+            tipo: 'Recursos da sala',
+            pergunta: 'Para a aula de Monarquia Romana, você prefere deixar a atividade visual/curta pronta para impressão ou adaptada para copiar direto no quadro/caderno caso falte impressão?',
+            resolvida: false,
+            resposta: '',
+            atualizadoEm: '28/11/2026'
+          },
+          {
+            id: 'duv-2',
+            agente: 'Coordenador',
+            contexto: 'Calendário escolar • Geral',
+            tipo: 'Calendário / Bimestre',
+            pergunta: 'Quando tiver as datas de início e fim de cada bimestre (e o total de aulas por turma), qual bimestre devo priorizar primeiro para organizar o ritmo?',
+            resolvida: false,
+            resposta: '',
+            atualizadoEm: '28/11/2026'
+          },
+          {
+            id: 'duv-3',
+            agente: 'Mensageiro',
+            contexto: '8º ano B • Eventualidade',
+            tipo: 'Ajuste de aula',
+            pergunta: 'Houve confirmação de mudança de horário ou evento escolar para a 8º ano B? Posso manter o aviso de eventualidade no acompanhamento até você confirmar.',
+            resolvida: false,
+            resposta: '',
+            atualizadoEm: '28/11/2026'
+          },
+          {
+            id: 'duv-4',
+            agente: 'Adaptação / Leitura',
+            contexto: 'Turmas com dificuldade de leitura',
+            tipo: 'Adaptação / Leitura',
+            pergunta: 'Nas versões visuais curtas, manter sempre três blocos (texto curto + completar com quadro de palavras + marcar/circular) funciona bem para o seu ritmo em sala?',
+            resolvida: true,
+            resposta: 'Sim, esse formato curto e visual ajuda bastante na leitura sem perder o conteúdo da aula.',
+            atualizadoEm: '28/11/2026'
+          }
+        ]
+      };
+    }
+
+    // =========================================================
+    // ESTADO E PERSISTÊNCIA EM LOCALSTORAGE
+    // =========================================================
+    let estado = carregarEstado();
+
+    function carregarEstado() {
+      try {
+        const bruto = localStorage.getItem(STORAGE_KEY);
+        if (!bruto) return criarDadosExemplo();
+        const parsed = JSON.parse(bruto);
+        if (!Array.isArray(parsed.aulas) || !Array.isArray(parsed.duvidas)) {
+          return criarDadosExemplo();
+        }
+        return {
+          ...criarDadosExemplo(),
+          ...parsed
+        };
+      } catch (err) {
+        return criarDadosExemplo();
+      }
+    }
+
+    function salvarEstado(mensagemToast) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+        atualizarIndicadorSalvo();
+        if (mensagemToast) {
+          mostrarAviso(mensagemToast);
+        }
+      } catch (err) {
+        mostrarAviso('Não foi possível salvar no navegador agora, mas a tela continua funcionando.');
+      }
+    }
+
+    function atualizarIndicadorSalvo() {
+      const el = document.getElementById('statusSalvamento');
+      if (!el) return;
+      el.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full bg-[#6BA368] inline-block"></span>
+        <span>Salvo automaticamente • Atualizado em ${DATA_FIXA_CABECALHO}</span>
+      `;
+    }
+
+    let timeoutAviso = null;
+    function mostrarAviso(texto) {
+      const box = document.getElementById('avisoToast');
+      const txt = document.getElementById('avisoToastTexto');
+      if (!box || !txt) return;
+      txt.textContent = texto;
+      box.classList.remove('hidden');
+      clearTimeout(timeoutAviso);
+      timeoutAviso = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
+    }
+
+    function esconderAviso() {
+      const box = document.getElementById('avisoToast');
+      if (box) box.classList.add('hidden');
+    }
+
+    function restaurarDadosExemplo() {
+      estado = criarDadosExemplo();
+      salvarEstado('Dados de exemplo restaurados com sucesso.');
+      renderizarTudo();
+    }
+
+    // =========================================================
+    // NAVEGAÇÃO ENTRE ABAS E CONTADORES
+    // =========================================================
+    function trocarAba(aba) {
+      estado.abaAtiva = aba;
+      salvarEstado();
+      renderizarAbas();
+    }
+
+    function renderizarAbas() {
+      const isAulas = estado.abaAtiva === 'aulas';
+      const tabAulas = document.getElementById('tabAulas');
+      const tabDuvidas = document.getElementById('tabDuvidas');
+      const secaoAulas = document.getElementById('secaoAulas');
+      const secaoDuvidas = document.getElementById('secaoDuvidas');
+
+      if (isAulas) {
+        tabAulas.className = 'ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2 border-[#6BA368] bg-[#FCFFF9]';
+        tabDuvidas.className = 'ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2 border-[#D7B894] bg-[#FFFDF8]';
+        secaoAulas.classList.remove('hidden');
+        secaoDuvidas.classList.add('hidden');
+      } else {
+        tabDuvidas.className = 'ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2 border-[#6EA8C8] bg-[#F7FCFF]';
+        tabAulas.className = 'ac-btn p-4 text-left flex items-center justify-between gap-3 cursor-pointer border-2 border-[#D7B894] bg-[#FFFDF8]';
+        secaoDuvidas.classList.remove('hidden');
+        secaoAulas.classList.add('hidden');
+      }
+
+      atualizarContadores();
+    }
+
+    function atualizarContadores() {
+      const totalAulas = estado.aulas.length;
+      const abertas = estado.duvidas.filter(d => !d.resolvida).length;
+      const resolvidas = estado.duvidas.filter(d => d.resolvida).length;
+      const totalDuvidas = estado.duvidas.length;
+
+      const badgeAulas = document.getElementById('contadorAulas');
+      const badgeDuvidas = document.getElementById('contadorDuvidas');
+
+      if (badgeAulas) {
+        badgeAulas.textContent = `${totalAulas} ${totalAulas === 1 ? 'aula' : 'aulas'}`;
+      }
+      if (badgeDuvidas) {
+        badgeDuvidas.textContent = `${abertas} ${abertas === 1 ? 'aberta' : 'abertas'}`;
+      }
+
+      document.getElementById('countFiltroAbertas').textContent = abertas;
+      document.getElementById('countFiltroResolvidas').textContent = resolvidas;
+      document.getElementById('countFiltroTodas').textContent = totalDuvidas;
+
+      // Resumo por status nas aulas
+      document.getElementById('resumoPlanejada').textContent = estado.aulas.filter(a => a.status === 'Planejada').length;
+      document.getElementById('resumoAndamento').textContent = estado.aulas.filter(a => a.status === 'Em andamento').length;
+      document.getElementById('resumoConcluida').textContent = estado.aulas.filter(a => a.status === 'Concluída').length;
+      document.getElementById('resumoAjuste').textContent = estado.aulas.filter(a => a.status === 'Ajuste/Eventualidade').length;
+    }
+
+    // =========================================================
+    // VISÃO 1: AULAS E ACOMPANHAMENTO
+    // =========================================================
+    function popularFiltroTurmas() {
+      const select = document.getElementById('filtroTurma');
+      if (!select) return;
+      const turmasUnicas = [...new Set(estado.aulas.map(a => a.turma))];
+      select.innerHTML = '<option value="TODAS">Todas as turmas</option>';
+      turmasUnicas.forEach(turma => {
+        const opt = document.createElement('option');
+        opt.value = turma;
+        opt.textContent = turma;
+        select.appendChild(opt);
+      });
+      if (estado.filtroTurma !== 'TODAS' && !turmasUnicas.includes(estado.filtroTurma)) {
+        estado.filtroTurma = 'TODAS';
+      }
+      select.value = estado.filtroTurma;
+    }
+
+    function renderizarAulas() {
+      const select = document.getElementById('filtroTurma');
+      if (select) {
+        estado.filtroTurma = select.value;
+      }
+
+      const listaEl = document.getElementById('listaAulas');
+      const aulasFiltradas = estado.filtroTurma === 'TODAS'
+        ? estado.aulas
+        : estado.aulas.filter(a => a.turma === estado.filtroTurma);
+
+      if (aulasFiltradas.length === 0) {
+        listaEl.innerHTML = `
+          <div class="ac-card p-5 text-center text-sm text-[#6F5D4E]">
+            Nenhuma aula encontrada para este filtro.
+          </div>
+        `;
+        renderizarDetalheAula(null);
+        return;
+      }
+
+      // Garante que uma aula válida esteja selecionada
+      const selecionadaExiste = aulasFiltradas.some(a => a.id === estado.aulaSelecionadaId);
+      if (!selecionadaExiste) {
+        estado.aulaSelecionadaId = aulasFiltradas[0].id;
+      }
+
+      listaEl.innerHTML = aulasFiltradas.map(aula => {
+        const meta = STATUS_AULA_META[aula.status] || STATUS_AULA_META['Planejada'];
+        const ativa = aula.id === estado.aulaSelecionadaId;
+        return `
+          <button
+            type="button"
+            onclick="selecionarAula('${escaparAttr(aula.id)}')"
+            class="w-full text-left ac-card ac-card-interativa p-4 cursor-pointer space-y-2.5 ${ativa ? 'ac-card-selecionada' : ''}"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#6D5B4C]">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#EEDBBF] text-[#4A3525]">${escaparHtml(aula.turma)}</span>
+                  <span>•</span>
+                  <span>${escaparHtml(aula.bimestre)}</span>
+                  <span>•</span>
+                  <span>${escaparHtml(aula.contagemAula)}</span>
+                </div>
+                <h3 class="font-display text-lg font-semibold text-[#3E2E21] mt-1">
+                  ${escaparHtml(aula.tema)}
+                </h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold border shrink-0 ${meta.bg} ${meta.text} ${meta.border}">
+                ${meta.emoji} ${escaparHtml(aula.status)}
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#685749] line-clamp-2">
+              ${escaparHtml(aula.explicacao)}
+            </p>
+
+            ${aula.observacaoProfessor
+              ? `<div class="text-xs px-3 py-1.5 rounded-xl bg-[#FAF2E3] text-[#5B4839] border border-[#E6D0B3] flex items-center gap-1.5">
+                  <span>🗒️</span>
+                  <span class="truncate">${escaparHtml(aula.observacaoProfessor)}</span>
+                </div>`
+              : `<div class="text-xs text-[#8C7A6B]">Clique para acompanhar, mudar status ou anotar observação</div>`
+            }
+          </button>
+        `;
+      }).join('');
+
+      const aulaAtual = estado.aulas.find(a => a.id === estado.aulaSelecionadaId) || aulasFiltradas[0];
+      renderizarDetalheAula(aulaAtual);
+    }
+
+    function selecionarAula(id) {
+      estado.aulaSelecionadaId = id;
+      salvarEstado();
+      renderizarAulas();
+    }
+
+    function renderizarDetalheAula(aula) {
+      const painel = document.getElementById('painelDetalheAula');
+      if (!painel) return;
+
+      if (!aula) {
+        painel.innerHTML = `<p class="text-sm text-[#6F5D4E]">Selecione uma aula para ver os detalhes.</p>`;
+        return;
+      }
+
+      const statusOpcoes = ['Planejada', 'Em andamento', 'Concluída', 'Ajuste/Eventualidade'];
+
+      painel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 border-b-2 border-dashed border-[#E8D6BE]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-[#6D5B4C]">
+              <span class="px-3 py-0.5 rounded-full bg-[#E3F1F8] text-[#285974]">${escaparHtml(aula.turma)} (${escaparHtml(aula.nivel)})</span>
+              <span>•</span>
+              <span>${escaparHtml(aula.bimestre)}</span>
+              <span>•</span>
+              <span class="font-bold text-[#4A3525]">${escaparHtml(aula.contagemAula)}</span>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-[#3E2E21] mt-1.5">
+              ${escaparHtml(aula.tema)}
+            </h2>
+          </div>
+        </div>
+
+        <!-- Seletor rápido de status da aula -->
+        <div class="space-y-2">
+          <label class="block text-xs sm:text-sm font-bold text-[#4D3A2B]">
+            Situação desta aula
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${statusOpcoes.map(st => {
+              const meta = STATUS_AULA_META[st];
+              const selecionado = aula.status === st;
+              return `
+                <button
+                  type="button"
+                  onclick="alterarStatusAula('${escaparAttr(aula.id)}', '${escaparAttr(st)}')"
+                  class="ac-btn px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer border-2 flex items-center justify-center gap-1.5 ${
+                    selecionado
+                      ? `${meta.bg} ${meta.text} ${meta.border} ring-2 ring-[#6BA368]/40`
+                      : 'bg-[#FFFDF8] text-[#6A584A] border-[#E2CCB0]'
+                  }"
+                >
+                  <span>${meta.emoji}</span>
+                  <span>${escaparHtml(st)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Conteúdo do plano: Explicação + Interação -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl p-4 bg-[#FAF3E6] border border-[#E5CFAF] space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[#5A4535] flex items-center gap-1.5">
+              <span>🎙️</span>
+              <span>Sua explicação</span>
+            </div>
+            <p class="text-sm text-[#49392C] leading-relaxed">
+              ${escaparHtml(aula.explicacao)}
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[#EEF7EC] border border-[#C6E2C3] space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[#2F612C] flex items-center gap-1.5">
+              <span>🤝</span>
+              <span>Interação com a turma</span>
+            </div>
+            <p class="text-sm text-[#354E34] leading-relaxed">
+              ${escaparHtml(aula.interacao)}
+            </p>
+          </div>
+        </div>
+
+        <!-- Variações por turma / recursos + Versão visual / curta para leitura ou adaptação -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl p-4 bg-[#EDF6FB] border border-[#C5DFEE] space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[#275873] flex items-center gap-1.5">
+              <span>🎛️</span>
+              <span>Variações de turma e recursos</span>
+            </div>
+            <p class="text-sm text-[#324D5C] leading-relaxed">
+              ${escaparHtml(aula.variacoesTurmaRecursos)}
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[#FDF0EA] border border-[#ECC5B4] space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[#853B1E] flex items-center gap-1.5">
+              <span>🧩</span>
+              <span>Versão visual / curta (leitura e adaptação)</span>
+            </div>
+            <p class="text-sm text-[#57372B] leading-relaxed">
+              ${escaparHtml(aula.versaoVisualCurta)}
+            </p>
+          </div>
+        </div>
+
+        <!-- Anotação rápida de observação do professor -->
+        <div class="rounded-2xl p-4 bg-[#FFF9EE] border-2 border-[#E2C7A4] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="campoObservacaoAula" class="text-sm font-bold text-[#4A3525] flex items-center gap-1.5">
+              <span>🗒️</span>
+              <span>Anotação rápida de observação</span>
+            </label>
+            <span class="text-xs text-[#7C695A]">Ex.: sem projetor no dia, ou usar versão visual curta</span>
+          </div>
+          <textarea
+            id="campoObservacaoAula"
+            rows="2"
+            placeholder="Escreva aqui como foi a aula ou o que lembrar para a próxima..."
+            class="ac-textarea w-full px-3.5 py-2.5 text-sm"
+          >${escaparHtml(aula.observacaoProfessor || '')}</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-[#756558]">Sem nomes reais de alunos nem laudos.</span>
+            <button
+              type="button"
+              onclick="salvarObservacaoAula('${escaparAttr(aula.id)}')"
+              class="ac-btn px-4 py-2 bg-[#6BA368] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              Salvar observação
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function alterarStatusAula(idAula, novoStatus) {
+      const aula = estado.aulas.find(a => a.id === idAula);
+      if (!aula) return;
+      aula.status = novoStatus;
+      salvarEstado(`Status da aula "${aula.tema}" atualizado para "${novoStatus}".`);
+      atualizarContadores();
+      renderizarAulas();
+    }
+
+    function salvarObservacaoAula(idAula) {
+      const aula = estado.aulas.find(a => a.id === idAula);
+      const campo = document.getElementById('campoObservacaoAula');
+      if (!aula || !campo) return;
+      aula.observacaoProfessor = campo.value.trim();
+      salvarEstado(`Observação salva na aula "${aula.tema}".`);
+      renderizarAulas();
+    }
+
+    // =========================================================
+    // VISÃO 2: DÚVIDAS DOS AGENTES
+    // =========================================================
+    function setFiltroDuvidas(filtro) {
+      estado.filtroDuvidas = filtro;
+      salvarEstado();
+      renderizarDuvidas();
+    }
+
+    function alternarFormularioNovaDuvida() {
+      const box = document.getElementById('formNovaDuvidaContainer');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('novaPerguntaTexto').focus();
+      }
+    }
+
+    function adicionarNovaDuvida(event) {
+      event.preventDefault();
+      const agente = document.getElementById('novoAgente').value;
+      const contexto = document.getElementById('novaTurmaContexto').value.trim() || 'Geral';
+      const tipo = document.getElementById('novaPrioridade').value;
+      const pergunta = document.getElementById('novaPerguntaTexto').value.trim();
+
+      if (!pergunta) return;
+
+      const nova = {
+        id: 'duv-' + Date.now(),
+        agente,
+        contexto,
+        tipo,
+        pergunta,
+        resolvida: false,
+        resposta: '',
+        atualizadoEm: DATA_FIXA_CABECALHO
+      };
+
+      estado.duvidas.unshift(nova);
+      estado.filtroDuvidas = 'abertas';
+      document.getElementById('novaTurmaContexto').value = '';
+      document.getElementById('novaPerguntaTexto').value = '';
+      document.getElementById('formNovaDuvidaContainer').classList.add('hidden');
+
+      salvarEstado('Nova dúvida/lembrete adicionado à lista.');
+      atualizarContadores();
+      renderizarDuvidas();
+    }
+
+    function salvarRespostaDuvida(idDuvida, marcarResolvida) {
+      const duvida = estado.duvidas.find(d => d.id === idDuvida);
+      const inputResposta = document.getElementById(`resp-${idDuvida}`);
+      if (!duvida) return;
+
+      if (inputResposta) {
+        duvida.resposta = inputResposta.value.trim();
+      }
+      if (typeof marcarResolvida === 'boolean') {
+        duvida.resolvida = marcarResolvida;
+      } else if (duvida.resposta && !duvida.resolvida) {
+        duvida.resolvida = true;
+      }
+      duvida.atualizadoEm = DATA_FIXA_CABECALHO;
+
+      salvarEstado(
+        duvida.resolvida
+          ? `Dúvida do agente ${duvida.agente} marcada como respondida/resolvida.`
+          : `Resposta salva para o agente ${duvida.agente}.`
+      );
+      atualizarContadores();
+      renderizarDuvidas();
+    }
+
+    function renderizarDuvidas() {
+      const fAbertas = document.getElementById('filtroDuvidasAbertas');
+      const fResolvidas = document.getElementById('filtroDuvidasResolvidas');
+      const fTodas = document.getElementById('filtroDuvidasTodas');
+
+      const estiloAtivo = 'bg-[#4A3525] text-[#FFFDF8] border-[#4A3525]';
+      const estiloInativo = 'bg-[#FFFDF8] text-[#5D4A3B] border-[#D7B894]';
+
+      fAbertas.className = `ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer ${estado.filtroDuvidas === 'abertas' ? estiloAtivo : estiloInativo}`;
+      fResolvidas.className = `ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer ${estado.filtroDuvidas === 'resolvidas' ? estiloAtivo : estiloInativo}`;
+      fTodas.className = `ac-pill px-4 py-2 text-xs sm:text-sm cursor-pointer ${estado.filtroDuvidas === 'todas' ? estiloAtivo : estiloInativo}`;
+
+      let lista = estado.duvidas;
+      if (estado.filtroDuvidas === 'abertas') {
+        lista = estado.duvidas.filter(d => !d.resolvida);
+      } else if (estado.filtroDuvidas === 'resolvidas') {
+        lista = estado.duvidas.filter(d => d.resolvida);
+      }
+
+      const container = document.getElementById('listaDuvidas');
+      if (!container) return;
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 ac-card p-6 text-center space-y-1.5">
+            <div class="text-2xl">🍃</div>
+            <div class="font-display text-lg font-semibold text-[#4A3525]">
+              Nada por aqui neste filtro
+            </div>
+            <p class="text-sm text-[#6F5D4E]">
+              Você pode alternar os filtros acima ou criar um novo lembrete quando precisar.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(duv => {
+        const metaAgente = AGENTE_META[duv.agente] || {
+          emoji: '🤖',
+          badge: 'bg-[#EEDBBF] text-[#4A3525] border-[#D7B894]'
+        };
+
+        return `
+          <article class="ac-card p-5 flex flex-col justify-between gap-4 ${duv.resolvida ? 'opacity-90 bg-[#FCFDF9]' : ''}">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold border ${metaAgente.badge}">
+                    ${metaAgente.emoji} ${escaparHtml(duv.agente)}
+                  </span>
+                  <span class="text-xs font-semibold text-[#736153]">
+                    ${escaparHtml(duv.contexto)}
+                  </span>
+                </div>
+
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  duv.resolvida
+                    ? 'bg-[#E4F2E2] text-[#2D612B] border border-[#B2DBA2]'
+                    : 'bg-[#FBE6DC] text-[#893C1E] border border-[#E7B59F]'
+                }">
+                  ${duv.resolvida ? '✓ Respondida / Resolvida' : '• Em aberto'}
+                </span>
+              </div>
+
+              <div class="text-xs font-semibold text-[#7B6859]">
+                Assunto: ${escaparHtml(duv.tipo)} • ${escaparHtml(duv.atualizadoEm || DATA_FIXA_CABECALHO)}
+              </div>
+
+              <p class="text-sm sm:text-base font-medium text-[#3E2E21] leading-relaxed bg-[#FAF2E3] p-3.5 rounded-2xl border border-[#E6D0B3]">
+                ${escaparHtml(duv.pergunta)}
+              </p>
+
+              <div>
+                <label for="resp-${escaparAttr(duv.id)}" class="block text-xs font-bold text-[#5A4738] mb-1">
+                  Sua resposta / orientação
+                </label>
+                <textarea
+                  id="resp-${escaparAttr(duv.id)}"
+                  rows="2"
+                  placeholder="Escreva sua resposta simples aqui..."
+                  class="ac-textarea w-full px-3 py-2 text-sm"
+                >${escaparHtml(duv.resposta || '')}</textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#EFE0CA]">
+              ${duv.resolvida
+                ? `
+                  <button
+                    type="button"
+                    onclick="salvarRespostaDuvida('${escaparAttr(duv.id)}', false)"
+                    class="ac-btn px-3.5 py-2 bg-[#FFF2D6] text-[#7D5214] border border-[#ECD092] text-xs font-bold cursor-pointer"
+                  >
+                    Reabrir dúvida
+                  </button>
+                  <button
+                    type="button"
+                    onclick="salvarRespostaDuvida('${escaparAttr(duv.id)}', true)"
+                    class="ac-btn px-4 py-2 bg-[#6EA8C8] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Atualizar resposta
+                  </button>
+                `
+                : `
+                  <button
+                    type="button"
+                    onclick="salvarRespostaDuvida('${escaparAttr(duv.id)}', false)"
+                    class="ac-btn px-3.5 py-2 bg-[#E3F1F8] text-[#285974] border border-[#BBDCEE] text-xs font-bold cursor-pointer"
+                  >
+                    Salvar rascunho
+                  </button>
+                  <button
+                    type="button"
+                    onclick="salvarRespostaDuvida('${escaparAttr(duv.id)}', true)"
+                    class="ac-btn px-4 py-2 bg-[#6BA368] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Marcar como Respondida / Resolvida
+                  </button>
+                `
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // UTILITÁRIOS DE SEGURANÇA CONTRA HTML INJECTION
+    // =========================================================
+    function escaparHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escaparAttr(str) {
+      return String(str || '').replace(/'/g, "\\'");
+    }
+
+    // =========================================================
+    // INICIALIZAÇÃO DO PAINEL
+    // =========================================================
+    function renderizarTudo() {
+      document.getElementById('dataHojeBadge').textContent = DATA_FIXA_CABECALHO;
+      atualizarIndicadorSalvo();
+      renderizarAbas();
+      popularFiltroTurmas();
+      renderizarAulas();
+      renderizarDuvidas();
+    }
+
+    document.getElementById('btnRestaurarExemplo').addEventListener('click', restaurarDadosExemplo);
+
+    window.addEventListener('DOMContentLoaded', renderizarTudo);
+  </script>
+</body>
+</html>

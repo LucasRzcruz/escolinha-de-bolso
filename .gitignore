@@ -1,0 +1,21 @@
+# Banco de dados local (pessoal, com nomes reais)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Ambiente / segredos
+.env
+.env.local
+
+# Editor
+.vscode/
+.idea/

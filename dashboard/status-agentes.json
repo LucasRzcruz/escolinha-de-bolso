@@ -1,0 +1,32 @@
+{
+  "atualizadoEm": "29/11/2026 11:01:18",
+  "ultimoEvento": "Teste de status",
+  "agentes": {
+    "coordenador": {
+      "status": "esperando",
+      "detalhe": "Entrega finalizada — aguardando revisão"
+    },
+    "planejador": {
+      "status": "trabalhando",
+      "detalhe": "Teste mock"
+    },
+    "mensageiro": {
+      "status": "esperando",
+      "detalhe": "Sessão iniciada"
+    },
+    "psicologa": {
+      "status": "concluido",
+      "detalhe": "Orientacao entregue no chat do painel"
+    },
+    "psicologo_alunos": {
+      "status": "esperando",
+      "detalhe": "Disponivel para adaptacoes e diagnostico dos alunos"
+    }
+  },
+  "historico": [
+    "[11:01:18] Teste de status",
+    "[11:01:18] Psicologa respondeu duvida do professor",
+    "[11:01:18] Psicologa atendendo duvida no painel",
+    "Servidor local pronto."
+  ]
+}

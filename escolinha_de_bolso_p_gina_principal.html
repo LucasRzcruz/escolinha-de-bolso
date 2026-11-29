@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escolinha de Bolso — Sala de Aula de História</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Variáveis de tema acolhedor inspiradas no universo cosy estilo Animal Crossing */
+    :root {
+      --bg-creme: #FBF5E9;
+      --bg-card: #FFFDF8;
+      --madeira-escura: #5C3A21;
+      --madeira-media: #8C5832;
+      --madeira-clara: #C98E5B;
+      --terracota: #D97757;
+      --terracota-escura: #B55739;
+      --folha-verde: #6FA36B;
+      --folha-escura: #487545;
+      --ceu-suave: #DCEEF3;
+      --borda-quente: #E3CFAF;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-creme);
+      color: var(--madeira-escura);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(217, 119, 87, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(111, 163, 107, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 50% 92%, rgba(201, 142, 91, 0.09) 0%, transparent 35%);
+    }
+
+    h1, h2, h3, .font-cosy {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Estilo de cartão com borda arredondada e profundidade suave de madeira/creme */
+    .cosy-card {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--borda-quente);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 rgba(140, 88, 50, 0.12), 0 14px 28px rgba(92, 58, 33, 0.08);
+    }
+
+    .cosy-panel-wood {
+      background: linear-gradient(180deg, #F6E6CE 0%, #ECD3B0 100%);
+      border: 2.5px solid var(--madeira-clara);
+      border-radius: 26px;
+      box-shadow: 0 7px 0 rgba(92, 58, 33, 0.14);
+    }
+
+    .cosy-btn {
+      border-radius: 18px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease;
+    }
+
+    .cosy-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cosy-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Animações suaves para os agentes na cena da sala de aula */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes swayLeaf {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+
+    .animate-float-agent {
+      animation: floatGentle 3.4s ease-in-out infinite;
+    }
+
+    .animate-float-agent-delayed {
+      animation: floatGentle 3.8s ease-in-out 0.9s infinite;
+    }
+
+    .animate-float-agent-slow {
+      animation: floatGentle 4.2s ease-in-out 1.7s infinite;
+    }
+
+    .animate-sway-leaf {
+      transform-origin: bottom center;
+      animation: swayLeaf 4.5s ease-in-out infinite;
+    }
+
+    .animate-pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    /* Barra lateral colapsável */
+    .sidebar-transition {
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scrollbar discreta e acolhedora */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4E6D0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C98E5B;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Caixa de aviso discreta no topo (substitui alert/confirm nativos) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Contêiner principal dividindo menu lateral colapsável à esquerda e área principal à direita -->
+  <div class="flex flex-1 min-h-screen w-full p-2 sm:p-4 gap-3 sm:gap-4 max-w-[1680px] mx-auto">
+
+    <!-- 1. BARRA LATERAL ESQUERDA COLAPSÁVEL ("menu colapsado com opções") -->
+    <aside
+      id="sidebar"
+      class="sidebar-transition cosy-panel-wood flex flex-col justify-between p-3 sm:p-4 shrink-0 w-20 lg:w-72 relative z-20"
+      aria-label="Menu lateral de apoio"
+    >
+      <div>
+        <!-- Topo da barra lateral com botão claro para recolher / expandir -->
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-[#D5B58B]">
+          <span id="sidebar-label" class="font-cosy font-semibold text-base text-[#5C3A21] truncate hidden lg:inline">
+            Menu da Escolinha
+          </span>
+          <button
+            id="btn-toggle-sidebar"
+            type="button"
+            onclick="toggleSidebar()"
+            title="Recolher ou expandir menu lateral"
+            class="cosy-btn w-full lg:w-auto px-3 py-2.5 bg-[#FFFDF8] hover:bg-[#FFF5E4] text-[#5C3A21] border-2 border-[#C98E5B] shadow-[0_3px_0_rgba(92,58,33,0.16)] flex items-center justify-center gap-2 text-sm font-semibold cursor-pointer"
+          >
+            <svg id="icon-sidebar-arrow" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span id="btn-toggle-text" class="hidden lg:inline">Recolher</span>
+          </button>
+        </div>
+
+        <!-- Opções secundárias / apoio da barra lateral -->
+        <nav class="flex flex-col gap-2" aria-label="Opções de apoio">
+          <!-- Perfil / Especialidade -->
+          <button
+            type="button"
+            onclick="openDrawerModal('perfil')"
+            class="cosy-btn group flex items-center gap-3 p-2.5 rounded-2xl bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-2 border-[#E3CFAF] text-left cursor-pointer w-full"
+          >
+            <div class="w-10 h-10 rounded-xl bg-[#FCE6D8] border-2 border-[#D97757] flex items-center justify-center shrink-0 text-[#B55739]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="sidebar-text overflow-hidden hidden lg:block">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#8C5832]">Perfil &amp; Especialidade</div>
+              <div id="sidebar-perfil-resumo" class="text-sm font-semibold text-[#5C3A21] truncate">
+                História · Fund. 2 e Médio
+              </div>
+            </div>
+          </button>
+
+          <!-- Turmas & Bimestre -->
+          <button
+            type="button"
+            onclick="openDrawerModal('turmas')"
+            class="cosy-btn group flex items-center gap-3 p-2.5 rounded-2xl bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-2 border-[#E3CFAF] text-left cursor-pointer w-full"
+          >
+            <div class="w-10 h-10 rounded-xl bg-[#E3F1E1] border-2 border-[#6FA36B] flex items-center justify-center shrink-0 text-[#487545]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <path d="M8 7h8" />
+                <path d="M8 11h6" />
+              </svg>
+            </div>
+            <div class="sidebar-text overflow-hidden hidden lg:block">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#8C5832]">Turmas &amp; Bimestre</div>
+              <div class="text-sm font-semibold text-[#5C3A21] truncate">Contagem por bimestre</div>
+            </div>
+          </button>
+
+          <!-- Revisão Humana -->
+          <button
+            type="button"
+            onclick="openDrawerModal('revisao')"
+            class="cosy-btn group flex items-center gap-3 p-2.5 rounded-2xl bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-2 border-[#E3CFAF] text-left cursor-pointer w-full"
+          >
+            <div class="w-10 h-10 rounded-xl bg-[#FDF2D2] border-2 border-[#C98E5B] flex items-center justify-center shrink-0 text-[#8C5832]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <div class="sidebar-text overflow-hidden hidden lg:block">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#8C5832]">Revisão Humana</div>
+              <div class="text-sm font-semibold text-[#5C3A21] truncate">Aprovação antes da sala</div>
+            </div>
+          </button>
+
+          <!-- Regras de Dados -->
+          <button
+            type="button"
+            onclick="openDrawerModal('regras')"
+            class="cosy-btn group flex items-center gap-3 p-2.5 rounded-2xl bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-2 border-[#E3CFAF] text-left cursor-pointer w-full"
+          >
+            <div class="w-10 h-10 rounded-xl bg-[#E1F0F5] border-2 border-[#6EA3B8] flex items-center justify-center shrink-0 text-[#3E6F82]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <div class="sidebar-text overflow-hidden hidden lg:block">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#8C5832]">Regras de Dados</div>
+              <div class="text-sm font-semibold text-[#5C3A21] truncate">Nomes sim · Sem laudos</div>
+            </div>
+          </button>
+
+          <!-- Portabilidade / Reset de Perfil -->
+          <button
+            type="button"
+            onclick="openDrawerModal('portabilidade')"
+            class="cosy-btn group flex items-center gap-3 p-2.5 rounded-2xl bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-2 border-[#E3CFAF] text-left cursor-pointer w-full"
+          >
+            <div class="w-10 h-10 rounded-xl bg-[#F7E3DC] border-2 border-[#C97B63] flex items-center justify-center shrink-0 text-[#9E4B33]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </div>
+            <div class="sidebar-text overflow-hidden hidden lg:block">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#8C5832]">Portabilidade / Reset</div>
+              <div class="text-sm font-semibold text-[#5C3A21] truncate">Compartilhar ou limpar</div>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Rodapé discreto da barra lateral -->
+      <div class="pt-3 mt-3 border-t-2 border-[#D5B58B] text-center lg:text-left">
+        <div class="sidebar-text hidden lg:block text-xs text-[#7A5234] leading-relaxed">
+          Datas: <span class="font-semibold">dd/mm/aaaa</span><br />
+          Revisão humana obrigatória
+        </div>
+        <div class="lg:hidden text-[11px] font-bold text-[#7A5234]">dd/mm</div>
+      </div>
+    </aside>
+
+    <!-- COLUNA DIREITA: 2. CABEÇALHO SUPERIOR + 3. ÁREA CENTRAL GRANDE ('MAIN') -->
+    <div class="flex-1 flex flex-col gap-3 sm:gap-4 min-w-0">
+
+      <!-- 2. CABEÇALHO SUPERIOR ("logo da escolinha de bolso" + 3 opções principais) -->
+      <header class="cosy-card px-4 py-3 sm:px-6 sm:py-4 flex flex-col xl:flex-row items-center justify-between gap-4">
+        <!-- Logo da Escolinha de Bolso (SVG fiel ao emblema circular ondulado + mochila + livro + folha) -->
+        <div class="flex items-center gap-3.5 w-full xl:w-auto justify-center xl:justify-start">
+          <div class="relative w-16 h-16 sm:w-[74px] sm:h-[74px] shrink-0 select-none">
+            <!-- Se o usuário quiser carregar uma imagem local (ex.: Gemini_Generated_Image_ok5sfpok5sfpok5s.jpeg), ela aparece aqui -->
+            <img
+              id="custom-logo-img"
+              src="Gemini_Generated_Image_ok5sfpok5sfpok5s.jpeg"
+              alt="Logo Escolinha de Bolso"
+              class="hidden w-full h-full object-contain rounded-full"
+              onload="this.classList.remove('hidden'); document.getElementById('svg-logo-fallback').classList.add('hidden');"
+              onerror="this.classList.add('hidden'); document.getElementById('svg-logo-fallback').classList.remove('hidden');"
+            />
+
+            <!-- Ilustração SVG fiel ao emblema circular creme ondulado com mochila terracota, livro e folha verde -->
+            <svg id="svg-logo-fallback" viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" role="img" aria-label="Emblema Escolinha de Bolso">
+              <!-- Borda ondulada estilo selo/rendado creme e terracota suave -->
+              <path
+                d="M60 6 C66 6, 70 12, 76 13 C82 14, 87 10, 92 14 C97 18, 97 24, 102 28 C107 32, 113 32, 114 38 C115 44, 110 49, 111 55 C112 61, 117 65, 115 71 C113 77, 107 79, 105 85 C103 91, 106 97, 102 101 C98 105, 92 103, 87 106 C82 109, 79 115, 73 115 C67 115, 64 110, 60 110 C56 110, 53 115, 47 115 C41 115, 38 109, 33 106 C28 103, 22 105, 18 101 C14 97, 17 91, 15 85 C13 79, 7 77, 5 71 C3 65, 8 61, 9 55 C10 49, 5 44, 6 38 C7 32, 13 32, 18 28 C23 24, 23 18, 28 14 C33 10, 38 14, 44 13 C50 12, 54 6, 60 6 Z"
+                fill="#FFF6E5"
+                stroke="#C98E5B"
+                stroke-width="2.6"
+              />
+              <!-- Linha pontilhada interna de costura do selo -->
+              <circle
+                cx="60"
+                cy="60"
+                r="44"
+                fill="#FFFDF9"
+                stroke="#E3C39B"
+                stroke-width="1.6"
+                stroke-dasharray="4 3.5"
+              />
+
+              <!-- Alças da mochila atrás -->
+              <path d="M40 50 C31 50, 29 67, 36 78" fill="none" stroke="#C98E5B" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M80 50 C89 50, 91 67, 84 78" fill="none" stroke="#C98E5B" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- Alça de mão superior -->
+              <path d="M51 39 C51 31, 69 31, 69 39" fill="none" stroke="#9C5B34" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Livro encaixado no topo da mochila -->
+              <g transform="rotate(-14 55 43)">
+                <rect x="44" y="32" width="22" height="18" rx="3" fill="#F4E5C8" stroke="#7A4929" stroke-width="2.2" />
+                <path d="M47 36 H63 M47 40 H62 M47 44 H59" stroke="#9C6B46" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Folha verde brotando ao lado do livro -->
+              <g class="animate-sway-leaf" transform="translate(65, 37) rotate(18)">
+                <path d="M2 14 C2 4, 13 0, 22 4 C20 13, 12 18, 2 14 Z" fill="#7AB06E" stroke="#487545" stroke-width="2.1" />
+                <path d="M3 13 L18 6" stroke="#487545" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Corpo arredondado da mochila terracota -->
+              <path
+                d="M36 52 C36 43, 45 40, 60 40 C75 40, 84 43, 84 52 L87 82 C87 89, 81 93, 73 93 L47 93 C39 93, 33 89, 33 82 Z"
+                fill="#DE7B5A"
+                stroke="#7A4929"
+                stroke-width="2.6"
+              />
+
+              <!-- Bolso frontal da mochila -->
+              <path
+                d="M42 66 C42 62, 46 60, 60 60 C74 60, 78 62, 78 66 L79 82 C79 85, 76 87, 72 87 L48 87 C44 87, 41 85, 41 82 Z"
+                fill="#E88F70"
+                stroke="#7A4929"
+                stroke-width="2.2"
+              />
+              <!-- Fivelinhas do bolso -->
+              <rect x="47" y="64" width="5" height="7" rx="1.5" fill="#F6C873" stroke="#7A4929" stroke-width="1.6" />
+              <rect x="68" y="64" width="5" height="7" rx="1.5" fill="#F6C873" stroke="#7A4929" stroke-width="1.6" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-cosy text-2xl sm:text-[28px] font-bold tracking-tight text-[#5C3A21] leading-none">
+                escolinha de bolso
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#E3F1E1] text-[#3F6B3C] border border-[#9EC69A]">
+                Sala de História
+              </span>
+            </div>
+            <p id="header-subtitle" class="text-xs sm:text-sm text-[#7D5538] mt-1 font-medium">
+              Prof. Convidado(a) · História (Fundamental 2 e Médio)
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Opções Principais bem visíveis no cabeçalho -->
+        <nav aria-label="Ações principais" class="flex flex-wrap items-center justify-center xl:justify-end gap-2.5 sm:gap-3 w-full xl:w-auto">
+          <!-- 1) Ver aulas prontas -->
+          <button
+            type="button"
+            onclick="switchMainView('aulas')"
+            id="nav-btn-aulas"
+            class="cosy-btn px-4 py-2.5 bg-[#D97757] hover:bg-[#C96646] text-white font-semibold text-sm shadow-[0_4px_0_#9E472B] flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Ver aulas prontas</span>
+          </button>
+
+          <!-- 2) Conversar com psicóloga -->
+          <button
+            type="button"
+            onclick="openPsicologaModal()"
+            class="cosy-btn px-4 py-2.5 bg-[#6FA36B] hover:bg-[#5F925B] text-white font-semibold text-sm shadow-[0_4px_0_#446E41] flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M8 10h.01" />
+              <path d="M12 10h.01" />
+              <path d="M16 10h.01" />
+            </svg>
+            <span>Conversar com psicóloga</span>
+          </button>
+
+          <!-- 3) Ver horário de aulas -->
+          <button
+            type="button"
+            onclick="switchMainView('horario')"
+            id="nav-btn-horario"
+            class="cosy-btn px-4 py-2.5 bg-[#F6E4C4] hover:bg-[#EED5A8] text-[#5C3A21] border-2 border-[#C98E5B] font-semibold text-sm shadow-[0_4px_0_rgba(92,58,33,0.16)] flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0 text-[#8C5832]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Ver horário de aulas</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- 3. ÁREA CENTRAL GRANDE E DESTACADA ('MAIN' CENTRALIZADA) -->
+      <main id="main-workspace" class="flex-1 cosy-card p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+
+        <!-- Barra superior interna da área principal com alternância rápida para voltar ao escritório dos agentes -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-[#EFE0C6]">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block w-3 h-3 rounded-full bg-[#6FA36B] animate-pulse-dot"></span>
+            <h2 id="workspace-title" class="font-cosy text-lg sm:text-xl font-semibold text-[#5C3A21]">
+              Sala dos Agentes · Escritório de História
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-voltar-agentes"
+              type="button"
+              onclick="switchMainView('agentes')"
+              class="hidden cosy-btn px-3.5 py-1.5 bg-[#FFF4E2] hover:bg-[#FCE8C7] text-[#5C3A21] border border-[#C98E5B] text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              ← Voltar à sala dos agentes
+            </button>
+            <button
+              id="btn-toggle-foco"
+              type="button"
+              onclick="toggleFocusMode()"
+              class="cosy-btn px-3.5 py-1.5 bg-[#FBF5E9] hover:bg-[#F3E7D2] text-[#7A5234] border border-[#DEC49E] text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              Modo foco ampliado
+            </button>
+          </div>
+        </div>
+
+        <!-- VISÃO PRINCIPAL: CENA INTERATIVA ESTILO ANIMAL CROSSING COM AGENTES TRABALHANDO -->
+        <section id="view-agentes" class="flex-1 flex flex-col gap-5">
+          <!-- Cenário ilustrado grande e centralizado -->
+          <div class="relative rounded-[26px] border-2 border-[#DFC49C] bg-gradient-to-b from-[#EAF5F7] via-[#FBF4E4] to-[#E8F1DF] p-4 sm:p-6 overflow-hidden shadow-inner">
+            <!-- Janela acolhedora ao fundo + prateleira de madeira -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
+              <div class="px-3.5 py-1.5 rounded-full bg-[#FFFDF8]/90 border border-[#DFC49C] text-xs font-semibold text-[#6E472B] shadow-sm">
+                Clique em um agente na sala para ver o que ele está preparando ou tirar uma dúvida
+              </div>
+              <div class="px-3.5 py-1.5 rounded-full bg-[#FFFDF8]/90 border border-[#B7D4B3] text-xs font-semibold text-[#416B3E] shadow-sm">
+                Dúvidas abertas: <span id="pending-questions-count">2</span>
+              </div>
+            </div>
+
+            <!-- GRADE PRINCIPAL DOS 3 AGENTES TRABALHANDO NA SALA -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 relative z-10 items-stretch">
+
+              <!-- AGENTE 1: História & Planejamento (na mesa com livro e mapa) -->
+              <button
+                type="button"
+                onclick="selectAgent('historia')"
+                class="agent-card animate-float-agent group text-left rounded-[24px] bg-[#FFFDF8]/95 hover:bg-[#FFFDF8] border-2 border-[#D97757]/60 hover:border-[#D97757] p-4 sm:p-5 transition-all shadow-[0_6px_0_rgba(140,88,50,0.12)] cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FCE6D8] text-[#B55739]">
+                      Agente de História
+                    </span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D97757] animate-pulse-dot"></span>
+                  </div>
+
+                  <!-- Ilustração SVG do personagem cosy na mesa com livro e mapa -->
+                  <div class="flex justify-center my-2">
+                    <svg viewBox="0 0 180 120" class="w-40 h-28">
+                      <!-- Mesa de madeira -->
+                      <rect x="14" y="78" width="152" height="12" rx="6" fill="#C98E5B" stroke="#6E4224" stroke-width="2.5" />
+                      <rect x="26" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <rect x="142" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <!-- Livro aberto e mapa enrolado na mesa -->
+                      <path d="M26 78 L46 73 L66 78 L46 82 Z" fill="#FFF8E8" stroke="#6E4224" stroke-width="2" />
+                      <circle cx="136" cy="72" r="8" fill="#E6C79C" stroke="#6E4224" stroke-width="2" />
+                      <!-- Personagem estilo Animal Crossing -->
+                      <circle cx="90" cy="44" r="20" fill="#F3C69F" stroke="#6E4224" stroke-width="2.5" />
+                      <!-- Orelhinhas arredondadas -->
+                      <circle cx="72" cy="30" r="6.5" fill="#F3C69F" stroke="#6E4224" stroke-width="2.2" />
+                      <circle cx="108" cy="30" r="6.5" fill="#F3C69F" stroke="#6E4224" stroke-width="2.2" />
+                      <!-- Olhinhos e bochechas -->
+                      <circle cx="83" cy="45" r="2.6" fill="#4A2E1B" />
+                      <circle cx="97" cy="45" r="2.6" fill="#4A2E1B" />
+                      <ellipse cx="78" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.65" />
+                      <ellipse cx="102" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.65" />
+                      <path d="M87 50 Q90 54 93 50" fill="none" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round" />
+                      <!-- Suéter terracota -->
+                      <path d="M72 64 Q90 60 108 64 L112 78 L68 78 Z" fill="#D97757" stroke="#6E4224" stroke-width="2.4" />
+                    </svg>
+                  </div>
+
+                  <h3 class="font-cosy text-base font-semibold text-[#5C3A21] mt-1">
+                    Clara · Planejamento &amp; Fontes
+                  </h3>
+                  <p class="text-xs text-[#7D5538] mt-1 leading-relaxed">
+                    Organiza explicação docente + interação por bimestre sem inventar datas ou fontes.
+                  </p>
+                </div>
+
+                <!-- Balão de fala/dúvida -->
+                <div class="mt-3 p-2.5 rounded-2xl bg-[#FFF6EA] border border-[#E8C89E] text-xs text-[#6E472B]">
+                  <span class="font-bold text-[#B55739]">Dúvida:</span> Qual dinâmica de debate você prefere na aula 04 do 8º ano?
+                </div>
+              </button>
+
+              <!-- AGENTE 2: Atividades Visuais & Interação -->
+              <button
+                type="button"
+                onclick="selectAgent('visual')"
+                class="agent-card animate-float-agent-delayed group text-left rounded-[24px] bg-[#FFFDF8]/95 hover:bg-[#FFFDF8] border-2 border-[#6FA36B]/60 hover:border-[#6FA36B] p-4 sm:p-5 transition-all shadow-[0_6px_0_rgba(72,117,69,0.12)] cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E3F1E1] text-[#3F6B3C]">
+                      Atividades Visuais
+                    </span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#6FA36B] animate-pulse-dot"></span>
+                  </div>
+
+                  <!-- Ilustração SVG do personagem cosy montando cartões visuais curtos -->
+                  <div class="flex justify-center my-2">
+                    <svg viewBox="0 0 180 120" class="w-40 h-28">
+                      <!-- Mesa -->
+                      <rect x="14" y="78" width="152" height="12" rx="6" fill="#C98E5B" stroke="#6E4224" stroke-width="2.5" />
+                      <rect x="26" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <rect x="142" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <!-- Cartões visuais coloridos -->
+                      <rect x="30" y="64" width="22" height="14" rx="3" fill="#E3F1E1" stroke="#487545" stroke-width="2" />
+                      <rect x="128" y="65" width="20" height="13" rx="3" fill="#FCE6D8" stroke="#B55739" stroke-width="2" />
+                      <!-- Personagem -->
+                      <circle cx="90" cy="44" r="20" fill="#F8D8B8" stroke="#6E4224" stroke-width="2.5" />
+                      <!-- Folhinha no topo da cabeça -->
+                      <path d="M90 24 C90 14, 102 12, 106 18 C100 23, 94 25, 90 24 Z" fill="#6FA36B" stroke="#487545" stroke-width="2" />
+                      <circle cx="83" cy="45" r="2.6" fill="#4A2E1B" />
+                      <circle cx="97" cy="45" r="2.6" fill="#4A2E1B" />
+                      <ellipse cx="78" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.6" />
+                      <ellipse cx="102" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.6" />
+                      <path d="M87 50 Q90 54 93 50" fill="none" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round" />
+                      <!-- Avental verde-folha -->
+                      <path d="M72 64 Q90 60 108 64 L112 78 L68 78 Z" fill="#6FA36B" stroke="#487545" stroke-width="2.4" />
+                    </svg>
+                  </div>
+
+                  <h3 class="font-cosy text-base font-semibold text-[#5C3A21] mt-1">
+                    Téo · Apoio Visual &amp; Leitura
+                  </h3>
+                  <p class="text-xs text-[#7D5538] mt-1 leading-relaxed">
+                    Cria resumos visuais curtos e esquemas claros para apoio à leitura sem usar laudos.
+                  </p>
+                </div>
+
+                <div class="mt-3 p-2.5 rounded-2xl bg-[#EFF8EE] border border-[#C0DFBC] text-xs text-[#3F6B3C]">
+                  <span class="font-bold">Pronto:</span> Cartão visual de 4 tópicos montado para revisão rápida.
+                </div>
+              </button>
+
+              <!-- AGENTE 3: Revisão & Organização -->
+              <button
+                type="button"
+                onclick="selectAgent('revisao')"
+                class="agent-card animate-float-agent-slow group text-left rounded-[24px] bg-[#FFFDF8]/95 hover:bg-[#FFFDF8] border-2 border-[#C98E5B]/70 hover:border-[#8C5832] p-4 sm:p-5 transition-all shadow-[0_6px_0_rgba(140,88,50,0.12)] cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FDF2D2] text-[#8C5832]">
+                      Revisão &amp; Organização
+                    </span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#C98E5B] animate-pulse-dot"></span>
+                  </div>
+
+                  <!-- Ilustração SVG do personagem organizando fichas e calendário dd/mm/aaaa -->
+                  <div class="flex justify-center my-2">
+                    <svg viewBox="0 0 180 120" class="w-40 h-28">
+                      <!-- Mesa -->
+                      <rect x="14" y="78" width="152" height="12" rx="6" fill="#C98E5B" stroke="#6E4224" stroke-width="2.5" />
+                      <rect x="26" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <rect x="142" y="90" width="12" height="22" rx="4" fill="#A36B3E" />
+                      <!-- Bloco de notas -->
+                      <rect x="34" y="64" width="24" height="14" rx="2" fill="#FFFDF8" stroke="#6E4224" stroke-width="2" />
+                      <circle cx="136" cy="70" r="8" fill="#F6C873" stroke="#6E4224" stroke-width="2" />
+                      <!-- Personagem -->
+                      <circle cx="90" cy="44" r="20" fill="#EBB98E" stroke="#6E4224" stroke-width="2.5" />
+                      <circle cx="83" cy="45" r="2.6" fill="#4A2E1B" />
+                      <circle cx="97" cy="45" r="2.6" fill="#4A2E1B" />
+                      <ellipse cx="78" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.6" />
+                      <ellipse cx="102" cy="50" rx="4" ry="2.2" fill="#E98A70" opacity="0.6" />
+                      <path d="M87 50 Q90 54 93 50" fill="none" stroke="#4A2E1B" stroke-width="2" stroke-linecap="round" />
+                      <!-- Colete caramelo -->
+                      <path d="M72 64 Q90 60 108 64 L112 78 L68 78 Z" fill="#C98E5B" stroke="#6E4224" stroke-width="2.4" />
+                    </svg>
+                  </div>
+
+                  <h3 class="font-cosy text-base font-semibold text-[#5C3A21] mt-1">
+                    Bento · Revisão &amp; Agenda
+                  </h3>
+                  <p class="text-xs text-[#7D5538] mt-1 leading-relaxed">
+                    Confere datas em dd/mm/aaaa, separa a revisão humana e avisa se a planilha não abrir.
+                  </p>
+                </div>
+
+                <div class="mt-3 p-2.5 rounded-2xl bg-[#FDF6E4] border border-[#E6CE9C] text-xs text-[#7A5234]">
+                  <span class="font-bold text-[#8C5832]">Dúvida:</span> Quer registrar a contagem da próxima aula para qual turma?
+                </div>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Painel discreto / retrátil para responder dúvidas dos agentes -->
+          <div id="agent-reply-box" class="rounded-[22px] bg-[#FAF2E4] border-2 border-[#E3CFAF] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFFDF8] border border-[#DEC49E] text-[#7A5234]">
+                  Resposta rápida aos agentes
+                </span>
+                <span id="active-agent-badge" class="text-sm font-semibold text-[#5C3A21]">
+                  Clara · Planejamento &amp; Fontes
+                </span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleReplyDrawer()"
+                class="text-xs font-semibold text-[#8C5832] hover:text-[#5C3A21] underline cursor-pointer"
+              >
+                <span id="reply-drawer-toggle-label">Esconder campo</span>
+              </button>
+            </div>
+
+            <div id="reply-drawer-content" class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="agent-reply-input"
+                type="text"
+                placeholder="Escreva sua orientação curta para o agente (ex.: 'Fazer roda de conversa de 10 min sem projetor')..."
+                class="flex-1 px-4 py-2.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#DEC49E] focus:outline-none focus:border-[#D97757] text-sm text-[#5C3A21]"
+              />
+              <button
+                type="button"
+                onclick="sendAgentReply()"
+                class="cosy-btn px-5 py-2.5 bg-[#5C3A21] hover:bg-[#462B17] text-[#FFFDF8] font-semibold text-sm cursor-pointer shrink-0"
+              >
+                Enviar orientação
+              </button>
+            </div>
+            <div id="agent-reply-log" class="mt-2.5 text-xs text-[#6E472B] space-y-1"></div>
+          </div>
+        </section>
+
+        <!-- VISÃO DEDICADA 1: VER AULAS PRONTAS -->
+        <section id="view-aulas" class="hidden flex-1 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FDF6E8] p-4 rounded-2xl border border-[#E5CCA6]">
+            <div>
+              <h3 class="font-cosy text-lg font-semibold text-[#5C3A21]">Aulas Prontas de História por Bimestre</h3>
+              <p class="text-xs sm:text-sm text-[#7D5538]">
+                Explicação docente + interação, variações por turma e versões visuais curtas — sem datas rígidas de fechamento.
+              </p>
+            </div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button type="button" onclick="filterBimestre('todos')" class="bimestre-filter cosy-btn px-3 py-1.5 text-xs font-bold rounded-xl bg-[#D97757] text-white cursor-pointer">Todos</button>
+              <button type="button" onclick="filterBimestre('1º Bimestre')" class="bimestre-filter cosy-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#FFFDF8] text-[#5C3A21] border border-[#DEC49E] cursor-pointer">1º Bim.</button>
+              <button type="button" onclick="filterBimestre('2º Bimestre')" class="bimestre-filter cosy-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#FFFDF8] text-[#5C3A21] border border-[#DEC49E] cursor-pointer">2º Bim.</button>
+            </div>
+          </div>
+
+          <div id="aulas-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- VISÃO DEDICADA 2: VER HORÁRIO DE AULAS -->
+        <section id="view-horario" class="hidden flex-1 flex flex-col gap-4">
+          <div class="rounded-2xl bg-[#FFF6DC] border-2 border-[#E3BE7A] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-[#6E4A1E]">
+              <span class="font-bold">Aviso de leitura local:</span> Nenhuma planilha externa foi vinculada ainda neste navegador. Abaixo está um exemplo ilustrativo com datas em <span class="font-semibold">dd/mm/aaaa</span> (nunca presumimos ausência de aula quando a leitura não está conectada).
+            </div>
+            <button
+              type="button"
+              onclick="showToast('Quando conectar sua planilha local no Antigravity, o modo leitura avisará claramente qualquer falha.', 'info')"
+              class="cosy-btn px-3.5 py-2 bg-[#FFFDF8] border border-[#C98E5B] text-xs font-semibold text-[#5C3A21] shrink-0 cursor-pointer"
+            >
+              Como vincular planilha
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border-2 border-[#E3CFAF] bg-[#FFFDF8]">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-[#F6E6CE] text-[#5C3A21] font-cosy">
+                  <th class="p-3.5 border-b border-[#E3CFAF]">Data (dd/mm/aaaa)</th>
+                  <th class="p-3.5 border-b border-[#E3CFAF]">Turma / Nível</th>
+                  <th class="p-3.5 border-b border-[#E3CFAF]">Aula do Bimestre</th>
+                  <th class="p-3.5 border-b border-[#E3CFAF]">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EFE0C6]">
+                <tr>
+                  <td class="p-3.5 font-medium">30/11/2026</td>
+                  <td class="p-3.5">7º Ano A · Fundamental 2</td>
+                  <td class="p-3.5">Aula 03 · 1º Bimestre (Modelo)</td>
+                  <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E3F1E1] text-[#3F6B3C]">Revisão pendente</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium">01/12/2026</td>
+                  <td class="p-3.5">1ª Série EM · Ensino Médio</td>
+                  <td class="p-3.5">Aula 05 · 1º Bimestre (Modelo)</td>
+                  <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FCE6D8] text-[#B55739]">Aguardando revisão</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: CONVERSAR COM PSICÓLOGA (Apoio pedagógico/emocional com revisão humana e sem laudos) -->
+  <div id="modal-psicologa" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3E2716]/45 backdrop-blur-[2px] p-4">
+    <div class="cosy-card max-w-xl w-full p-5 sm:p-6 relative">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b-2 border-[#EFE0C6]">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E3F1E1] text-[#3F6B3C]">
+            Apoio Pedagógico &amp; Escuta
+          </span>
+          <h3 class="font-cosy text-xl font-bold text-[#5C3A21] mt-1">
+            Conversar com Psicóloga
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('modal-psicologa')"
+          class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] hover:bg-[#F1E2C8] border border-[#DEC49E] font-bold text-[#5C3A21] cursor-pointer"
+          aria-label="Fechar janela"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-3 p-3 rounded-2xl bg-[#FFF4E4] border border-[#E6C499] text-xs text-[#6E472B] leading-relaxed">
+        <strong>Regra de cuidado:</strong> Nomes de alunos podem ajudar no acompanhamento cotidiano, mas <strong>laudos médicos, diagnósticos ou dados sensíveis não devem ser salvos</strong> nos arquivos ou agentes. Toda orientação passa por <strong>revisão humana</strong>.
+      </div>
+
+      <div id="psicologa-chat-history" class="mt-4 max-h-56 overflow-y-auto space-y-2.5 p-3 rounded-2xl bg-[#FAF4E8] border border-[#E7D4B5] text-sm">
+        <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-[#E3CFAF]">
+          <div class="text-xs font-bold text-[#487545] mb-1">Espaço de Apoio</div>
+          Como está o ritmo das turmas hoje? Podemos pensar em estratégias leves de acolhimento e organização da rotina sem registrar dados sensíveis.
+        </div>
+      </div>
+
+      <form onsubmit="sendPsicologaMessage(event)" class="mt-3 flex gap-2">
+        <input
+          id="psicologa-input"
+          type="text"
+          required
+          placeholder="Escreva uma mensagem para organizar o apoio em sala..."
+          class="flex-1 px-4 py-2.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#DEC49E] focus:outline-none focus:border-[#6FA36B] text-sm text-[#5C3A21]"
+        />
+        <button
+          type="submit"
+          class="cosy-btn px-4 py-2.5 bg-[#6FA36B] hover:bg-[#5E915A] text-white font-semibold text-sm cursor-pointer"
+        >
+          Enviar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: OPÇÕES SECUNDÁRIAS DO MENU LATERAL (Perfil, Turmas, Revisão, Regras, Portabilidade/Reset) -->
+  <div id="modal-drawer-option" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3E2716]/45 backdrop-blur-[2px] p-4">
+    <div id="modal-drawer-body" class="cosy-card max-w-xl w-full p-5 sm:p-6 relative max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <script>
+    // Estado inicial da aplicação salvo localmente no navegador
+    const DEFAULT_STATE = {
+      perfil: {
+        nome: 'Prof. Convidado(a)',
+        disciplina: 'História',
+        nivel: 'Fundamental 2 e Médio'
+      },
+      activeAgent: 'historia',
+      replies: [],
+      aulas: [
+        {
+          id: 1,
+          bimestre: '1º Bimestre',
+          turma: '7º Ano · Fundamental 2',
+          aulaNum: 'Aula 01',
+          titulo: 'Como os historiadores investigam o passado?',
+          explicacao: 'Explicação docente guiada sobre fontes históricas variadas com conversa curta com a turma.',
+          interacao: 'Roda rápida: cada grupo escolhe um objeto do cotidiano para imaginar o que diria sobre hoje.',
+          visualCurto: 'Quadro visual de 3 passos: O que é fonte? · Quem produziu? · O que ela revela?'
+        },
+        {
+          id: 2,
+          bimestre: '1º Bimestre',
+          turma: '8º Ano · Fundamental 2',
+          aulaNum: 'Aula 04',
+          titulo: 'Transformações atlânticas e encontros de culturas',
+          explicacao: 'Exposição contextualizada com mapa de referência e perguntas abertas para participação.',
+          interacao: 'Duplas comparam duas perspectivas de um mesmo relato em 8 minutos.',
+          visualCurto: 'Cartão de apoio com tópicos diretos e palavras-chave destacadas.'
+        },
+        {
+          id: 3,
+          bimestre: '2º Bimestre',
+          turma: '1ª Série · Ensino Médio',
+          aulaNum: 'Aula 02',
+          titulo: 'Poder, cotidiano e memória na transição moderna',
+          explicacao: 'Síntese docente conectando estruturas sociais e práticas cotidianas sem engessar cronograma.',
+          interacao: 'Debate estruturado: quais mudanças foram mais visíveis no dia a dia?',
+          visualCurto: 'Resumo em tópicos curtos com foco em causa e consequência.'
+        }
+      ]
+    };
+
+    const AGENTS_META = {
+      historia: {
+        badge: 'Clara · Planejamento & Fontes',
+        placeholder: 'Ex.: Priorizar atividade sem projetor e com debate em duplas...'
+      },
+      visual: {
+        badge: 'Téo · Apoio Visual & Leitura',
+        placeholder: 'Ex.: Deixar o cartão visual em 4 linhas curtas para leitura rápida...'
+      },
+      revisao: {
+        badge: 'Bento · Revisão & Agenda',
+        placeholder: 'Ex.: Marcar para revisão humana antes da próxima aula...'
+      }
+    };
+
+    let appState = loadState();
+    let isSidebarCollapsed = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('escolinha_bolso_state_v1');
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          perfil: { ...structuredClone(DEFAULT_STATE.perfil), ...(parsed.perfil || {}) }
+        };
+      } catch (err) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('escolinha_bolso_state_v1', JSON.stringify(appState));
+      } catch (err) {
+        showToast('Não foi possível salvar no navegador.', 'warn');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const palette = type === 'warn'
+        ? 'bg-[#FCE6D8] border-[#D97757] text-[#7E351E]'
+        : 'bg-[#FFFDF8] border-[#6FA36B] text-[#3B5E38]';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border-2 shadow-lg text-xs sm:text-sm font-semibold ${palette} transition-all`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function renderProfileHeader() {
+      const { nome, disciplina, nivel } = appState.perfil;
+      document.getElementById('header-subtitle').textContent = `${nome} · ${disciplina} (${nivel})`;
+      document.getElementById('sidebar-perfil-resumo').textContent = `${disciplina} · ${nivel}`;
+    }
+
+    function toggleSidebar() {
+      isSidebarCollapsed = !isSidebarCollapsed;
+      const sidebar = document.getElementById('sidebar');
+      const arrow = document.getElementById('icon-sidebar-arrow');
+      const toggleText = document.getElementById('btn-toggle-text');
+      const sidebarLabel = document.getElementById('sidebar-label');
+      const texts = sidebar.querySelectorAll('.sidebar-text');
+
+      if (isSidebarCollapsed) {
+        sidebar.classList.remove('w-20', 'lg:w-72');
+        sidebar.classList.add('w-20');
+        arrow.style.transform = 'rotate(180deg)';
+        toggleText.classList.add('hidden');
+        sidebarLabel.classList.add('hidden');
+        texts.forEach(t => t.classList.remove('lg:block'));
+      } else {
+        sidebar.classList.remove('w-20');
+        sidebar.classList.add('w-20', 'lg:w-72');
+        arrow.style.transform = 'rotate(0deg)';
+        if (window.innerWidth >= 1024) {
+          toggleText.classList.remove('hidden');
+          sidebarLabel.classList.remove('hidden');
+          texts.forEach(t => t.classList.add('lg:block'));
+        }
+      }
+    }
+
+    function switchMainView(viewName) {
+      const views = {
+        agentes: document.getElementById('view-agentes'),
+        aulas: document.getElementById('view-aulas'),
+        horario: document.getElementById('view-horario')
+      };
+
+      Object.values(views).forEach(v => v.classList.add('hidden'));
+      views[viewName].classList.remove('hidden');
+
+      const titleEl = document.getElementById('workspace-title');
+      const backBtn = document.getElementById('btn-voltar-agentes');
+
+      if (viewName === 'agentes') {
+        titleEl.textContent = 'Sala dos Agentes · Escritório de História';
+        backBtn.classList.add('hidden');
+      } else if (viewName === 'aulas') {
+        titleEl.textContent = 'Aulas Prontas · Organização Bimestral';
+        backBtn.classList.remove('hidden');
+        renderAulas('todos');
+      } else if (viewName === 'horario') {
+        titleEl.textContent = 'Horário de Aulas · Leitura Local (dd/mm/aaaa)';
+        backBtn.classList.remove('hidden');
+      }
+    }
+
+    function toggleFocusMode() {
+      const mainEl = document.getElementById('main-workspace');
+      const btn = document.getElementById('btn-toggle-foco');
+      const expanded = mainEl.classList.toggle('ring-4');
+      mainEl.classList.toggle('ring-[#D97757]/30', expanded);
+      btn.textContent = expanded ? 'Sair do foco ampliado' : 'Modo foco ampliado';
+    }
+
+    function selectAgent(agentKey) {
+      appState.activeAgent = agentKey;
+      saveState();
+      const meta = AGENTS_META[agentKey];
+      document.getElementById('active-agent-badge').textContent = meta.badge;
+      document.getElementById('agent-reply-input').placeholder = meta.placeholder;
+      document.getElementById('agent-reply-input').focus();
+      showToast(`Foco alterado para ${meta.badge}`);
+    }
+
+    function toggleReplyDrawer() {
+      const content = document.getElementById('reply-drawer-content');
+      const label = document.getElementById('reply-drawer-toggle-label');
+      const isHidden = content.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Mostrar campo' : 'Esconder campo';
+    }
+
+    function sendAgentReply() {
+      const input = document.getElementById('agent-reply-input');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('Escreva uma orientação antes de enviar.', 'warn');
+        return;
+      }
+
+      const agentName = AGENTS_META[appState.activeAgent].badge;
+      appState.replies.unshift({ agent: agentName, text });
+      saveState();
+      input.value = '';
+      renderReplies();
+      showToast('Orientação registrada para revisão humana.');
+    }
+
+    function renderReplies() {
+      const log = document.getElementById('agent-reply-log');
+      log.innerHTML = appState.replies.slice(0, 3).map(item => `
+        <div class="px-3 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#E5D0B1]">
+          <span class="font-semibold text-[#5C3A21]">${escapeHtml(item.agent)}:</span> ${escapeHtml(item.text)}
+        </div>
+      `).join('');
+    }
+
+    function renderAulas(bimestreFilter) {
+      const container = document.getElementById('aulas-list');
+      const filtered = bimestreFilter === 'todos'
+        ? appState.aulas
+        : appState.aulas.filter(a => a.bimestre === bimestreFilter);
+
+      container.innerHTML = filtered.map(aula => `
+        <article class="rounded-2xl bg-[#FFFDF8] border-2 border-[#E3CFAF] p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FCE6D8] text-[#B55739]">${escapeHtml(aula.bimestre)} · ${escapeHtml(aula.aulaNum)}</span>
+              <span class="text-[#8C5832]">${escapeHtml(aula.turma)}</span>
+            </div>
+            <h4 class="font-cosy text-base font-semibold text-[#5C3A21]">${escapeHtml(aula.titulo)}</h4>
+            <p class="text-xs text-[#6E472B] mt-1.5"><strong class="text-[#5C3A21]">Explicação + interação:</strong> ${escapeHtml(aula.explicacao)}</p>
+            <p class="text-xs text-[#6E472B] mt-1"><strong class="text-[#5C3A21]">Dinâmica:</strong> ${escapeHtml(aula.interacao)}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#EFF8EE] border border-[#C6E2C2] text-xs text-[#3B6338]">
+            <strong>Versão visual curta:</strong> ${escapeHtml(aula.visualCurto)}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterBimestre(bimestre) {
+      renderAulas(bimestre);
+    }
+
+    function openPsicologaModal() {
+      const modal = document.getElementById('modal-psicologa');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function sendPsicologaMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('psicologa-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const history = document.getElementById('psicologa-chat-history');
+      history.innerHTML += `
+        <div class="p-2.5 rounded-2xl bg-[#EBF5EA] border border-[#C2DFBF] text-right ml-6">
+          <div class="text-[11px] font-bold text-[#3F6B3C] mb-0.5">${escapeHtml(appState.perfil.nome)}</div>
+          ${escapeHtml(text)}
+        </div>
+        <div class="p-2.5 rounded-2xl bg-[#FFFDF8] border border-[#E3CFAF] mr-6">
+          <div class="text-[11px] font-bold text-[#8C5832] mb-0.5">Apoio Pedagógico (Revisão Humana)</div>
+          Sugestão registrada em rascunho: dividir a atividade em blocos curtos e validar o tom com a turma. Sem registro de dados sensíveis.
+        </div>
+      `;
+      input.value = '';
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function openDrawerModal(optionKey) {
+      const modal = document.getElementById('modal-drawer-option');
+      const body = document.getElementById('modal-drawer-body');
+      let html = '';
+
+      if (optionKey === 'perfil') {
+        html = `
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#EFE0C6]">
+            <h3 class="font-cosy text-xl font-bold text-[#5C3A21]">Perfil &amp; Especialidade</h3>
+            <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] border border-[#DEC49E] font-bold cursor-pointer">✕</button>
+          </div>
+          <form onsubmit="saveProfileForm(event)" class="mt-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-[#7A5234] mb-1">Nome ou apelido de trabalho</label>
+              <input id="input-perfil-nome" type="text" value="${escapeAttr(appState.perfil.nome)}" required class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF8] border-2 border-[#DEC49E] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#7A5234] mb-1">Disciplina ou especialidade</label>
+              <input id="input-perfil-disciplina" type="text" value="${escapeAttr(appState.perfil.disciplina)}" required class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF8] border-2 border-[#DEC49E] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#7A5234] mb-1">Nível / público</label>
+              <input id="input-perfil-nivel" type="text" value="${escapeAttr(appState.perfil.nivel)}" required class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF8] border-2 border-[#DEC49E] text-sm" />
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn px-4 py-2 bg-[#F4E6D0] text-[#5C3A21] text-sm font-semibold cursor-pointer">Cancelar</button>
+              <button type="submit" class="cosy-btn px-4 py-2 bg-[#D97757] text-white text-sm font-semibold cursor-pointer">Salvar perfil</button>
+            </div>
+          </form>
+        `;
+      } else if (optionKey === 'turmas') {
+        html = `
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#EFE0C6]">
+            <h3 class="font-cosy text-xl font-bold text-[#5C3A21]">Turmas &amp; Contagem por Bimestre</h3>
+            <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] border border-[#DEC49E] font-bold cursor-pointer">✕</button>
+          </div>
+          <p class="mt-3 text-sm text-[#6E472B] leading-relaxed">
+            As aulas são organizadas por bimestre (1º, 2º, 3º e 4º) com projeto central e flexibilidade para eventualidades, sem exigir datas rígidas iniciais de início ou fechamento de bimestre.
+          </p>
+        `;
+      } else if (optionKey === 'revisao') {
+        html = `
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#EFE0C6]">
+            <h3 class="font-cosy text-xl font-bold text-[#5C3A21]">Revisão Humana Obrigatória</h3>
+            <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] border border-[#DEC49E] font-bold cursor-pointer">✕</button>
+          </div>
+          <p class="mt-3 text-sm text-[#6E472B] leading-relaxed">
+            Os agentes preparam rascunhos, dinâmicas e cartões visuais curtos para apoiar seu dia a dia, mas nada vai para a sala sem a sua leitura e validação.
+          </p>
+        `;
+      } else if (optionKey === 'regras') {
+        html = `
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#EFE0C6]">
+            <h3 class="font-cosy text-xl font-bold text-[#5C3A21]">Regras de Dados e Privacidade</h3>
+            <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] border border-[#DEC49E] font-bold cursor-pointer">✕</button>
+          </div>
+          <ul class="mt-3 space-y-2 text-sm text-[#6E472B] list-disc pl-5">
+            <li><strong>Nomes de alunos:</strong> permitidos para apoiar o acompanhamento cotidiano.</li>
+            <li><strong>Laudos e dados sensíveis:</strong> estritamente proibido armazenar laudos, diagnósticos ou informações sensíveis nos arquivos ou agentes.</li>
+            <li><strong>Datas:</strong> sempre no formato <strong>dd/mm/aaaa</strong>.</li>
+          </ul>
+        `;
+      } else if (optionKey === 'portabilidade') {
+        html = `
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#EFE0C6]">
+            <h3 class="font-cosy text-xl font-bold text-[#5C3A21]">Portabilidade &amp; Reset de Perfil</h3>
+            <button type="button" onclick="closeModal('modal-drawer-option')" class="cosy-btn w-9 h-9 rounded-full bg-[#FBF5E9] border border-[#DEC49E] font-bold cursor-pointer">✕</button>
+          </div>
+          <p class="mt-3 text-sm text-[#6E472B] leading-relaxed">
+            Para compartilhar a pasta com um colega de outra área, limpe seus dados locais do navegador e ajuste a pasta de perfil/especialidade.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 justify-end">
+            <button
+              type="button"
+              id="btn-confirm-reset"
+              onclick="resetLocalProfile()"
+              class="cosy-btn px-4 py-2 bg-[#D97757] hover:bg-[#B55739] text-white text-sm font-semibold cursor-pointer"
+            >
+              Resetar dados locais do navegador
+            </button>
+          </div>
+        `;
+      }
+
+      body.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveProfileForm(event) {
+      event.preventDefault();
+      appState.perfil = {
+        nome: document.getElementById('input-perfil-nome').value.trim(),
+        disciplina: document.getElementById('input-perfil-disciplina').value.trim(),
+        nivel: document.getElementById('input-perfil-nivel').value.trim()
+      };
+      saveState();
+      renderProfileHeader();
+      closeModal('modal-drawer-option');
+      showToast('Perfil atualizado com sucesso!');
+    }
+
+    function resetLocalProfile() {
+      localStorage.removeItem('escolinha_bolso_state_v1');
+      appState = structuredClone(DEFAULT_STATE);
+      renderProfileHeader();
+      renderReplies();
+      closeModal('modal-drawer-option');
+      showToast('Dados locais resetados para o estado inicial limpo.');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Inicialização da página
+    renderProfileHeader();
+    renderReplies();
+  </script>
+</body>
+</html>

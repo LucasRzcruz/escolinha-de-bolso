@@ -1,0 +1,1 @@
+"""Backend local do projeto Sala de Aula de Bolso."""
