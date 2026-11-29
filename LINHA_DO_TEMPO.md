@@ -11,6 +11,11 @@ Registro cronológico dos marcos do projeto. Atualize sempre que uma etapa for c
 - Servidor local legado (`scripts/servidor_sala_3d.py`) com API `/api/psicologa` e chat.
 - **Correção registrada:** Psicóloga é exclusivamente para saúde mental/bem-estar do professor (não manejo de sala). Em crise, orientar CVV 188.
 
+## 2026-11-29 — Migração para OpenCode + Backend + GitHub
+- Repositório conectado ao GitHub (público): https://github.com/LucasRzcruz/escolinha-de-bolso
+- Merge da versão remota (Antigravity) com a local; conflitos resolvidos preferindo a versão mais nova.
+- .gitignore protege `data/` (banco com nomes reais) e `__pycache__`.
+
 ## 2026-11-29 — Migração para OpenCode + Backend
 - Migração do projeto do Antigravity para OpenCode (quota do Antigravity esgotada).
 - Diagnóstico completo do projeto e identificação de inconsistências (agentes diferentes por tela, Psicóloga desalinhada na main, dados mock duplicados, regras de dados contraditórias).
