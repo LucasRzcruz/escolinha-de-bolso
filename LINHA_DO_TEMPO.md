@@ -50,3 +50,4 @@ Registro cronolÃ³gico dos marcos do projeto. Atualize sempre que uma etapa for
 - Arquivos afetados.
 - ObservaÃ§Ãµes / correÃ§Ãµes.
 ```
+
