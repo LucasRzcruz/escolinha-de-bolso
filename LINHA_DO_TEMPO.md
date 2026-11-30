@@ -1,49 +1,52 @@
-# Linha do Tempo — Sala de Aula de Bolso (História)
+﻿# Linha do Tempo â€” Sala de Aula de Bolso (HistÃ³ria)
 
-Registro cronológico dos marcos do projeto. Atualize sempre que uma etapa for concluída ou uma decisão importante for tomada.
+Registro cronolÃ³gico dos marcos do projeto. Atualize sempre que uma etapa for concluÃ­da ou uma decisÃ£o importante for tomada.
 
-## 2026-11-28 — Início no Antigravity
+## 2026-11-28 â€” InÃ­cio no Antigravity
 - Estrutura de pastas criada (`conhecimento/`, `dashboard/`, `scripts/`, `revisao/`).
 - Arquivos de conhecimento: `perfil.md`, `turmas.md`, `horario.md`, `correcoes.md`.
-- Blueprint dos agentes em `conhecimento/escritorio-agentes-professor.md` (Coordenador, Planejador, Mensageiro, Psicólogo escolar (apoio), etc.).
-- Escritório 3D (`dashboard/escola-3d.html`) com 4 personagens e polling de status.
-- Painel de aulas/dúvidas (`dashboard/sala_de_aula_de_bolso_hist_ria.html`) com dados de exemplo.
+- Blueprint dos agentes em `conhecimento/escritorio-agentes-professor.md` (Coordenador, Planejador, Mensageiro, PsicÃ³logo escolar (apoio), etc.).
+- EscritÃ³rio 3D (`dashboard/escola-3d.html`) com 4 personagens e polling de status.
+- Painel de aulas/dÃºvidas (`dashboard/sala_de_aula_de_bolso_hist_ria.html`) com dados de exemplo.
 - Servidor local legado (`scripts/servidor_sala_3d.py`) com API `/api/psicologa` e chat.
-- **Correção registrada:** Psicóloga é exclusivamente para saúde mental/bem-estar do professor (não manejo de sala). Em crise, orientar CVV 188.
+- **CorreÃ§Ã£o registrada:** PsicÃ³loga Ã© exclusivamente para saÃºde mental/bem-estar do professor (nÃ£o manejo de sala). Em crise, orientar CVV 188.
 
-## 2026-11-29 — Migração para OpenCode + Backend + GitHub
-- Repositório conectado ao GitHub (público): https://github.com/LucasRzcruz/escolinha-de-bolso
-- Merge da versão remota (Antigravity) com a local; conflitos resolvidos preferindo a versão mais nova.
+## 2026-11-29 â€” MigraÃ§Ã£o para OpenCode + Backend + GitHub
+- RepositÃ³rio conectado ao GitHub (pÃºblico): https://github.com/LucasRzcruz/escolinha-de-bolso
+- Merge da versÃ£o remota (Antigravity) com a local; conflitos resolvidos preferindo a versÃ£o mais nova.
 - .gitignore protege `data/` (banco com nomes reais) e `__pycache__`.
 
-## 2026-11-29 — Migração para OpenCode + Backend
-- Migração do projeto do Antigravity para OpenCode (quota do Antigravity esgotada).
-- Diagnóstico completo do projeto e identificação de inconsistências (agentes diferentes por tela, Psicóloga desalinhada na main, dados mock duplicados, regras de dados contraditórias).
-- **Backend local criado** (`backend/`): `database.py` (SQLite em `data/escolinha.db`) + `server.py` (HTTP + API REST) usando apenas biblioteca padrão do Python.
+## 2026-11-29 â€” MigraÃ§Ã£o para OpenCode + Backend
+- MigraÃ§Ã£o do projeto do Antigravity para OpenCode (quota do Antigravity esgotada).
+- DiagnÃ³stico completo do projeto e identificaÃ§Ã£o de inconsistÃªncias (agentes diferentes por tela, PsicÃ³loga desalinhada na main, dados mock duplicados, regras de dados contraditÃ³rias).
+- **Backend local criado** (`backend/`): `database.py` (SQLite em `data/escolinha.db`) + `server.py` (HTTP + API REST) usando apenas biblioteca padrÃ£o do Python.
 - Tabelas: `turmas`, `alunos`, `horarios`, `aulas`, `notas` (com seed mock).
 - API REST: `/api/health`, `/api/turmas`, `/api/alunos`, `/api/horarios`, `/api/aulas`, `/api/notas`, `/api/status-agentes`, `/api/psicologa`.
 - `Abrir_Servidor.bat` para rodar com dois cliques (localhost:8765).
 - `.gitignore` criado (protege `data/` com nomes reais).
-- **Regras atualizadas:** permitido usar nomes reais de alunos e diagnósticos/adaptações no banco local (LGPD com cuidado). Adicionado o agente **"Psicólogo escolar (alunos)"** (diagnóstico/adaptação) ao blueprint.
+- **Regras atualizadas:** permitido usar nomes reais de alunos e diagnÃ³sticos/adaptaÃ§Ãµes no banco local (LGPD com cuidado). Adicionado o agente **"PsicÃ³logo escolar (alunos)"** (diagnÃ³stico/adaptaÃ§Ã£o) ao blueprint.
 - Status dos agentes atualizado para incluir `psicologo_alunos`.
-- README atualizado com instruções de execução do backend.
+- README atualizado com instruÃ§Ãµes de execuÃ§Ã£o do backend.
 
-## Próximos marcos (a registrar quando concluídos)
+## DecisÃ£o futura registrada
+- **OpenClaw** (assistente pessoal open-source): candidato a "cÃ©rebro dos agentes" no futuro, pela integraÃ§Ã£o com APIs, Google Agenda, Drive e WhatsApp. Por enquanto, mantÃ©m-se OpenCode + backend. Reavaliar quando as pendÃªncias atuais (tela de cadastro, memÃ³ria persistente, etc.) estiverem concluÃ­das.
+
+## PrÃ³ximos marcos (a registrar quando concluÃ­dos)
 - [ ] Tela de cadastro (HTML) consumindo a API.
-- [ ] Adicionar 5º agente (Psicólogo escolar dos alunos) no escritório 3D.
-- [ ] Conectar a página principal à API e aos outros HTMLs.
-- [ ] Corrigir a Psicóloga na página principal (só bem-estar do professor).
-- [ ] Gerar relatório diário como arquivo (sem envio).
-- [ ] Ler calendário real (planilha local).
-- [ ] Criar 1ª aula de teste real e validar.
-- [ ] Testar envio de e-mail para o próprio professor.
-- [ ] Adicionar pedagogo e historiador (após aprovação).
-- [ ] Testar notas/reforço com dados inventados; depois com dados reais (códigos).
+- [ ] Adicionar 5Âº agente (PsicÃ³logo escolar dos alunos) no escritÃ³rio 3D.
+- [ ] Conectar a pÃ¡gina principal Ã  API e aos outros HTMLs.
+- [ ] Corrigir a PsicÃ³loga na pÃ¡gina principal (sÃ³ bem-estar do professor).
+- [ ] Gerar relatÃ³rio diÃ¡rio como arquivo (sem envio).
+- [ ] Ler calendÃ¡rio real (planilha local).
+- [ ] Criar 1Âª aula de teste real e validar.
+- [ ] Testar envio de e-mail para o prÃ³prio professor.
+- [ ] Adicionar pedagogo e historiador (apÃ³s aprovaÃ§Ã£o).
+- [ ] Testar notas/reforÃ§o com dados inventados; depois com dados reais (cÃ³digos).
 
 ## Formato de novas entradas
 ```
-## AAAA-MM-DD — Título curto
+## AAAA-MM-DD â€” TÃ­tulo curto
 - O que foi feito / decidido.
 - Arquivos afetados.
-- Observações / correções.
+- ObservaÃ§Ãµes / correÃ§Ãµes.
 ```

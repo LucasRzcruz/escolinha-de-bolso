@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — Sala de Aula de Bolso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-creme: #FAF4E8;
+      --card-creme: #FFFDF8;
+      --madeira-borda: #D7B894;
+      --madeira-escura: #6E4E37;
+      --verde-folha: #6BA368;
+      --terracota: #D97A54;
+      --azul-ceu: #6EA8C8;
+      --texto-principal: #3E332A;
+      --texto-suave: #756558;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-creme);
+      color: var(--texto-principal);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(110, 168, 200, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(107, 163, 104, 0.14) 0%, transparent 30%);
+    }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+    .ac-card {
+      background-color: var(--card-creme);
+      border: 2.5px solid var(--madeira-borda);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 rgba(183, 152, 118, 0.28);
+    }
+    .ac-btn {
+      border-radius: 14px;
+      border: 2px solid var(--madeira-borda);
+      border-bottom: 4px solid rgba(62, 51, 42, 0.20);
+      background: #FFFDF8;
+      color: var(--texto-principal);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .ac-btn:hover { filter: brightness(0.98); }
+    .ac-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .ac-btn-verde { background-color: var(--verde-folha); border-color: #568953; color: #fff; }
+    .ac-btn-azul { background-color: var(--azul-ceu); border-color: #548CAE; color: #fff; }
+    .ac-btn-terracota { background-color: var(--terracota); border-color: #B8603D; color: #fff; }
+    .ac-input, .ac-select, .ac-textarea {
+      background-color: #FFFDF8;
+      border: 2px solid var(--madeira-borda);
+      border-radius: 12px;
+      color: var(--texto-principal);
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .ac-input:focus, .ac-select:focus, .ac-textarea:focus {
+      outline: none;
+      border-color: var(--azul-ceu);
+      box-shadow: 0 0 0 3px rgba(110, 168, 200, 0.22);
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 2px solid var(--madeira-borda);
+      background: #FFFDF8;
+      color: var(--texto-principal);
+    }
+    .tab-btn.ativo {
+      background-color: var(--verde-folha);
+      border-color: #568953;
+      color: #fff;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      z-index: 100;
+      box-shadow: 0 6px 16px rgba(62,51,42,0.2);
+    }
+    .toast.ok { background: #E4F2E2; color: #2F632D; border: 2px solid #B9DEB6; }
+    .toast.erro { background: #FBE6DC; color: #893C1E; border: 2px solid #E7B59F; }
+  </style>
+</head>
+<body class="p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+
+    <!-- CABEÇALHO -->
+    <header class="ac-card p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-display text-2xl text-[#4A3525]">📋 Cadastro — Sala de Aula de Bolso</h1>
+        <p class="text-sm text-[#6D5B4C] mt-1">Turmas, alunos, horários, aulas e notas. Dados salvos no banco local (SQLite).</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="escola-3d.html" class="ac-btn ac-btn-azul" style="text-decoration:none;">Escritório 3D</a>
+        <a href="../escolinha_de_bolso_p_gina_principal.html" class="ac-btn ac-btn-suave" style="text-decoration:none;">Página Principal</a>
+      </div>
+    </header>
+
+    <!-- ABAS -->
+    <nav class="flex flex-wrap gap-2">
+      <button class="tab-btn ativo" data-tab="turmas" onclick="trocarAba('turmas')">🏫 Turmas</button>
+      <button class="tab-btn" data-tab="alunos" onclick="trocarAba('alunos')">👨‍🎓 Alunos</button>
+      <button class="tab-btn" data-tab="horarios" onclick="trocarAba('horarios')">📅 Horários</button>
+      <button class="tab-btn" data-tab="aulas" onclick="trocarAba('aulas')">📚 Aulas</button>
+      <button class="tab-btn" data-tab="notas" onclick="trocarAba('notas')">📝 Notas</button>
+    </nav>
+
+    <!-- ================= TURMAS ================= -->
+    <section id="tab-turmas" class="space-y-4">
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Nova turma</h2>
+        <form id="form-turma" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="criarTurma(event)">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Código (ex.: 7A)</label>
+            <input id="turma-codigo" class="ac-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Nome (ex.: 7º ano A)</label>
+            <input id="turma-nome" class="ac-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Nível</label>
+            <select id="turma-nivel" class="ac-select" required>
+              <option value="Fundamental 2">Fundamental 2</option>
+              <option value="Ensino Médio">Ensino Médio</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Observação (opcional)</label>
+            <input id="turma-obs" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="ac-btn ac-btn-verde">➕ Criar turma</button>
+          </div>
+        </form>
+      </div>
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Turmas cadastradas</h2>
+        <div id="lista-turmas" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ================= ALUNOS ================= -->
+    <section id="tab-alunos" class="hidden space-y-4">
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Novo aluno</h2>
+        <form id="form-aluno" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="criarAluno(event)">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Código (ex.: 7A-01)</label>
+            <input id="aluno-codigo" class="ac-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Nome</label>
+            <input id="aluno-nome" class="ac-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Turma</label>
+            <select id="aluno-turma" class="ac-select" required></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Diagnóstico (opcional)</label>
+            <input id="aluno-diag" class="ac-input" placeholder="Ex.: TDAH, dislexia..." />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Adaptação (opcional)</label>
+            <input id="aluno-adapt" class="ac-input" placeholder="Ex.: atividade curta em blocos" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Observação (opcional)</label>
+            <input id="aluno-obs" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="ac-btn ac-btn-verde">➕ Criar aluno</button>
+          </div>
+        </form>
+      </div>
+      <div class="ac-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-lg text-[#4A3525]">Alunos cadastrados</h2>
+          <select id="filtro-aluno-turma" class="ac-select" style="width:auto;" onchange="carregarAlunos()">
+            <option value="">Todas as turmas</option>
+          </select>
+        </div>
+        <div id="lista-alunos" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ================= HORARIOS ================= -->
+    <section id="tab-horarios" class="hidden space-y-4">
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Novo horário</h2>
+        <form id="form-horario" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="criarHorario(event)">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Dia da semana</label>
+            <select id="horario-dia" class="ac-select" required>
+              <option>Segunda</option><option>Terça</option><option>Quarta</option>
+              <option>Quinta</option><option>Sexta</option><option>Sábado</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Turma</label>
+            <select id="horario-turma" class="ac-select" required></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Hora início (HH:MM)</label>
+            <input id="horario-inicio" class="ac-input" required placeholder="07:30" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Hora fim (HH:MM)</label>
+            <input id="horario-fim" class="ac-input" required placeholder="08:20" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Disciplina</label>
+            <input id="horario-disc" class="ac-input" value="História" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Sala (opcional)</label>
+            <input id="horario-sala" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Observação (opcional)</label>
+            <input id="horario-obs" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="ac-btn ac-btn-verde">➕ Criar horário</button>
+          </div>
+        </form>
+      </div>
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Horários cadastrados</h2>
+        <div id="lista-horarios" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ================= AULAS ================= -->
+    <section id="tab-aulas" class="hidden space-y-4">
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Nova aula</h2>
+        <form id="form-aula" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="criarAula(event)">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Turma</label>
+            <select id="aula-turma" class="ac-select" required></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Bimestre</label>
+            <select id="aula-bim" class="ac-select" required>
+              <option>1º bimestre</option><option>2º bimestre</option>
+              <option>3º bimestre</option><option>4º bimestre</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Número (ex.: Aula 1)</label>
+            <input id="aula-numero" class="ac-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Status</label>
+            <select id="aula-status" class="ac-select">
+              <option>Planejada</option><option>Em andamento</option>
+              <option>Concluída</option><option>Ajuste/Eventualidade</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Tema</label>
+            <input id="aula-tema" class="ac-input" required />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Explicação (sua fala)</label>
+            <textarea id="aula-explicacao" class="ac-textarea" rows="2"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Interação com a turma</label>
+            <textarea id="aula-interacao" class="ac-textarea" rows="2"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Variações por turma/recursos</label>
+            <textarea id="aula-variacoes" class="ac-textarea" rows="2"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Versão visual/curta</label>
+            <textarea id="aula-visual" class="ac-textarea" rows="2"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Observação (opcional)</label>
+            <input id="aula-obs" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="ac-btn ac-btn-verde">➕ Criar aula</button>
+          </div>
+        </form>
+      </div>
+      <div class="ac-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-lg text-[#4A3525]">Aulas cadastradas</h2>
+          <select id="filtro-aula-turma" class="ac-select" style="width:auto;" onchange="carregarAulas()">
+            <option value="">Todas as turmas</option>
+          </select>
+        </div>
+        <div id="lista-aulas" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ================= NOTAS ================= -->
+    <section id="tab-notas" class="hidden space-y-4">
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Nova nota</h2>
+        <form id="form-nota" class="grid grid-cols-1 sm:grid-cols-2 gap-3" onsubmit="criarNota(event)">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Aluno</label>
+            <select id="nota-aluno" class="ac-select" required></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Aula</label>
+            <select id="nota-aula" class="ac-select" required></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Nota</label>
+            <input id="nota-valor" type="number" step="0.1" min="0" max="10" class="ac-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5C493A] mb-1">Observação (opcional)</label>
+            <input id="nota-obs" class="ac-input" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="ac-btn ac-btn-verde">➕ Lançar nota</button>
+          </div>
+        </form>
+      </div>
+      <div class="ac-card p-5">
+        <h2 class="font-display text-lg text-[#4A3525] mb-3">Notas lançadas</h2>
+        <div id="lista-notas" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    const API = 'http://127.0.0.1:8765/api';
+
+    function mostrarToast(msg, tipo = 'ok') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${tipo}`;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function trocarAba(nome) {
+      document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + nome).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('ativo', b.dataset.tab === nome));
+      if (nome === 'turmas') carregarTurmas();
+      if (nome === 'alunos') { carregarTurmasSelect('aluno-turma'); carregarTurmasSelect('filtro-aluno-turma', true); carregarAlunos(); }
+      if (nome === 'horarios') { carregarTurmasSelect('horario-turma'); carregarHorarios(); }
+      if (nome === 'aulas') { carregarTurmasSelect('aula-turma'); carregarTurmasSelect('filtro-aula-turma', true); carregarAulas(); }
+      if (nome === 'notas') { carregarAlunosSelect('nota-aluno'); carregarAulasSelect('nota-aula'); carregarNotas(); }
+    }
+
+    async function api(path, opts = {}) {
+      const r = await fetch(API + path, opts);
+      if (!r.ok) {
+        const e = await r.json().catch(() => ({}));
+        throw new Error(e.erro || `HTTP ${r.status}`);
+      }
+      return r.json();
+    }
+
+    // ---------- TURMAS ----------
+    async function carregarTurmas() {
+      const turmas = await api('/turmas');
+      const el = document.getElementById('lista-turmas');
+      if (!turmas.length) { el.innerHTML = '<p class="text-sm text-[#756558]">Nenhuma turma cadastrada.</p>'; return; }
+      el.innerHTML = turmas.map(t => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF2E3] border border-[#E6D0B3]">
+          <div>
+            <span class="font-bold text-[#4A3525]">${t.codigo}</span> — ${t.nome}
+            <span class="text-xs text-[#756558]">(${t.nivel})</span>
+            ${t.obs ? `<div class="text-xs text-[#756558]">${t.obs}</div>` : ''}
+          </div>
+          <button class="ac-btn ac-btn-terracota" style="padding:4px 8px;font-size:0.72rem;" onclick="excluirTurma(${t.id})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    async function criarTurma(e) {
+      e.preventDefault();
+      try {
+        await api('/turmas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            codigo: document.getElementById('turma-codigo').value.trim(),
+            nome: document.getElementById('turma-nome').value.trim(),
+            nivel: document.getElementById('turma-nivel').value,
+            obs: document.getElementById('turma-obs').value.trim(),
+          }),
+        });
+        mostrarToast('Turma criada!');
+        e.target.reset();
+        carregarTurmas();
+      } catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    async function excluirTurma(id) {
+      if (!confirm('Excluir esta turma? (alunos/horários/aulas vinculados também serão removidos)')) return;
+      try { await api('/turmas/' + id, { method: 'DELETE' }); mostrarToast('Turma excluída.'); carregarTurmas(); }
+      catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    // ---------- helpers de select ----------
+    async function carregarTurmasSelect(selectId, incluirTodas = false) {
+      const turmas = await api('/turmas');
+      const sel = document.getElementById(selectId);
+      const val = sel.value;
+      sel.innerHTML = incluirTodas ? '<option value="">Todas as turmas</option>' : '';
+      turmas.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = `${t.codigo} — ${t.nome}`; sel.appendChild(o); });
+      if (val) sel.value = val;
+    }
+
+    async function carregarAlunosSelect(selectId) {
+      const alunos = await api('/alunos');
+      const sel = document.getElementById(selectId);
+      const val = sel.value;
+      sel.innerHTML = '';
+      alunos.forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = `${a.codigo} — ${a.nome}`; sel.appendChild(o); });
+      if (val) sel.value = val;
+    }
+
+    async function carregarAulasSelect(selectId) {
+      const aulas = await api('/aulas');
+      const sel = document.getElementById(selectId);
+      const val = sel.value;
+      sel.innerHTML = '';
+      aulas.forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = `${a.numero} — ${a.tema} (${a.turma_codigo})`; sel.appendChild(o); });
+      if (val) sel.value = val;
+    }
+
+    // ---------- ALUNOS ----------
+    async function carregarAlunos() {
+      const turmaId = document.getElementById('filtro-aluno-turma').value;
+      const path = turmaId ? `/alunos?turma_id=${turmaId}` : '/alunos';
+      const alunos = await api(path);
+      const el = document.getElementById('lista-alunos');
+      if (!alunos.length) { el.innerHTML = '<p class="text-sm text-[#756558]">Nenhum aluno cadastrado.</p>'; return; }
+      el.innerHTML = alunos.map(a => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF2E3] border border-[#E6D0B3]">
+          <div>
+            <span class="font-bold text-[#4A3525]">${a.codigo}</span> — ${a.nome}
+            <span class="text-xs text-[#756558]">(${a.turma_codigo})</span>
+            ${a.diagnostico ? `<div class="text-xs text-[#756558]">Diagnóstico: ${a.diagnostico}</div>` : ''}
+            ${a.adaptacao ? `<div class="text-xs text-[#756558]">Adaptação: ${a.adaptacao}</div>` : ''}
+          </div>
+          <button class="ac-btn ac-btn-terracota" style="padding:4px 8px;font-size:0.72rem;" onclick="excluirAluno(${a.id})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    async function criarAluno(e) {
+      e.preventDefault();
+      try {
+        await api('/alunos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            codigo: document.getElementById('aluno-codigo').value.trim(),
+            nome: document.getElementById('aluno-nome').value.trim(),
+            turma_id: parseInt(document.getElementById('aluno-turma').value),
+            diagnostico: document.getElementById('aluno-diag').value.trim(),
+            adaptacao: document.getElementById('aluno-adapt').value.trim(),
+            obs: document.getElementById('aluno-obs').value.trim(),
+          }),
+        });
+        mostrarToast('Aluno criado!');
+        e.target.reset();
+        carregarAlunos();
+      } catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    async function excluirAluno(id) {
+      if (!confirm('Excluir este aluno?')) return;
+      try { await api('/alunos/' + id, { method: 'DELETE' }); mostrarToast('Aluno excluído.'); carregarAlunos(); }
+      catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    // ---------- HORARIOS ----------
+    async function carregarHorarios() {
+      const horarios = await api('/horarios');
+      const el = document.getElementById('lista-horarios');
+      if (!horarios.length) { el.innerHTML = '<p class="text-sm text-[#756558]">Nenhum horário cadastrado.</p>'; return; }
+      el.innerHTML = horarios.map(h => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF2E3] border border-[#E6D0B3]">
+          <div>
+            <span class="font-bold text-[#4A3525]">${h.dia_semana}</span> ${h.hora_inicio}–${h.hora_fim}
+            <span class="text-xs text-[#756558]">(${h.turma_codigo} · ${h.disciplina}${h.sala ? ' · ' + h.sala : ''})</span>
+          </div>
+          <button class="ac-btn ac-btn-terracota" style="padding:4px 8px;font-size:0.72rem;" onclick="excluirHorario(${h.id})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    async function criarHorario(e) {
+      e.preventDefault();
+      try {
+        await api('/horarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            dia_semana: document.getElementById('horario-dia').value,
+            hora_inicio: document.getElementById('horario-inicio').value.trim(),
+            hora_fim: document.getElementById('horario-fim').value.trim(),
+            turma_id: parseInt(document.getElementById('horario-turma').value),
+            disciplina: document.getElementById('horario-disc').value.trim() || 'História',
+            sala: document.getElementById('horario-sala').value.trim(),
+            obs: document.getElementById('horario-obs').value.trim(),
+          }),
+        });
+        mostrarToast('Horário criado!');
+        e.target.reset();
+        document.getElementById('horario-disc').value = 'História';
+        carregarHorarios();
+      } catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    async function excluirHorario(id) {
+      if (!confirm('Excluir este horário?')) return;
+      try { await api('/horarios/' + id, { method: 'DELETE' }); mostrarToast('Horário excluído.'); carregarHorarios(); }
+      catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    // ---------- AULAS ----------
+    async function carregarAulas() {
+      const turmaId = document.getElementById('filtro-aula-turma').value;
+      const path = turmaId ? `/aulas?turma_id=${turmaId}` : '/aulas';
+      const aulas = await api(path);
+      const el = document.getElementById('lista-aulas');
+      if (!aulas.length) { el.innerHTML = '<p class="text-sm text-[#756558]">Nenhuma aula cadastrada.</p>'; return; }
+      el.innerHTML = aulas.map(a => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF2E3] border border-[#E6D0B3]">
+          <div>
+            <span class="font-bold text-[#4A3525]">${a.numero}</span> — ${a.tema}
+            <span class="text-xs text-[#756558]">(${a.turma_codigo} · ${a.bimestre} · ${a.status})</span>
+          </div>
+          <button class="ac-btn ac-btn-terracota" style="padding:4px 8px;font-size:0.72rem;" onclick="excluirAula(${a.id})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    async function criarAula(e) {
+      e.preventDefault();
+      try {
+        await api('/aulas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            turma_id: parseInt(document.getElementById('aula-turma').value),
+            bimestre: document.getElementById('aula-bim').value,
+            numero: document.getElementById('aula-numero').value.trim(),
+            tema: document.getElementById('aula-tema').value.trim(),
+            explicacao: document.getElementById('aula-explicacao').value.trim(),
+            interacao: document.getElementById('aula-interacao').value.trim(),
+            variacoes: document.getElementById('aula-variacoes').value.trim(),
+            versao_visual: document.getElementById('aula-visual').value.trim(),
+            status: document.getElementById('aula-status').value,
+            obs: document.getElementById('aula-obs').value.trim(),
+          }),
+        });
+        mostrarToast('Aula criada!');
+        e.target.reset();
+        carregarAulas();
+      } catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    async function excluirAula(id) {
+      if (!confirm('Excluir esta aula?')) return;
+      try { await api('/aulas/' + id, { method: 'DELETE' }); mostrarToast('Aula excluída.'); carregarAulas(); }
+      catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    // ---------- NOTAS ----------
+    async function carregarNotas() {
+      const notas = await api('/notas');
+      const el = document.getElementById('lista-notas');
+      if (!notas.length) { el.innerHTML = '<p class="text-sm text-[#756558]">Nenhuma nota lançada.</p>'; return; }
+      el.innerHTML = notas.map(n => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAF2E3] border border-[#E6D0B3]">
+          <div>
+            <span class="font-bold text-[#4A3525]">${n.aluno_codigo}</span> — ${n.aluno_nome}
+            <span class="text-xs text-[#756558]">(${n.aula_numero} · ${n.turma_nome})</span>
+            ${n.nota !== null && n.nota !== undefined ? `<span class="font-bold text-[#4A3525] ml-2">Nota: ${n.nota}</span>` : ''}
+            ${n.obs ? `<div class="text-xs text-[#756558]">${n.obs}</div>` : ''}
+          </div>
+          <button class="ac-btn ac-btn-terracota" style="padding:4px 8px;font-size:0.72rem;" onclick="excluirNota(${n.id})">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    async function criarNota(e) {
+      e.preventDefault();
+      try {
+        await api('/notas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            aluno_id: parseInt(document.getElementById('nota-aluno').value),
+            aula_id: parseInt(document.getElementById('nota-aula').value),
+            nota: document.getElementById('nota-valor').value ? parseFloat(document.getElementById('nota-valor').value) : null,
+            obs: document.getElementById('nota-obs').value.trim(),
+          }),
+        });
+        mostrarToast('Nota lançada!');
+        e.target.reset();
+        carregarNotas();
+      } catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    async function excluirNota(id) {
+      if (!confirm('Excluir esta nota?')) return;
+      try { await api('/notas/' + id, { method: 'DELETE' }); mostrarToast('Nota excluída.'); carregarNotas(); }
+      catch (err) { mostrarToast(err.message, 'erro'); }
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      carregarTurmas();
+    });
+  </script>
+</body>
+</html>
